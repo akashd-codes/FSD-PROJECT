@@ -20,6 +20,7 @@ import CodeExplainer from "./pages/CodeExplainer";
 import CodeOptimizer from "./pages/CodeOptimizer";
 import CodeReview from "./pages/CodeReview";
 import TestCaseGenerator from "./pages/TestCaseGenerator";
+import WorkflowVisualizer from "./pages/WorkflowVisualizer";
 import Projects from "./pages/Projects";
 import History from "./pages/History";
 import Settings from "./pages/Settings";
@@ -53,6 +54,10 @@ function App() {
           <Route
             path="/test-case-generator"
             element={<TestCaseGenerator />}
+          />
+          <Route
+            path="/workflow-visualizer"
+            element={<WorkflowVisualizer />}
           />
 
           <Route path="/projects" element={<Projects />} />

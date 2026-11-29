@@ -666,6 +666,8 @@ function CodeWorkspace() {
   const runCode = async () => {
     if (!activeFile) {
       setOutput("Please select a file first.");
+      setActiveTab("terminal");
+      setTerminalOpen(true);
       return;
     }
 

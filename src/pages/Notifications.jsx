@@ -1,4 +1,3 @@
-
 import {
   useCallback,
   useEffect,
@@ -48,6 +47,7 @@ import {
   MonitorOff,
   ShieldCheck,
 } from "lucide-react";
+import "../styles/gold-theme.css";
 
 // ==========================================
 // SIDEBAR MENU
@@ -173,34 +173,34 @@ function Sidebar({ open, setOpen }) {
         <button
           aria-label="Close sidebar"
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#3A2E14]/40 lg:hidden"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/[0.07] bg-[#0D0F13] transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col overflow-y-auto border-r border-[#C9A227]/25 bg-[#FFFAEC] transition-transform duration-300 lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* BRAND */}
 
-        <div className="flex h-20 items-center justify-between border-b border-white/[0.07] px-6">
+        <div className="flex h-20 items-center justify-between border-b border-[#C9A227]/25 px-6">
           <button
             onClick={() => navigate("/dashboard")}
             className="flex items-center gap-3"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#245BFF]">
-              <Command size={21} className="text-white" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl gt-gold text-[#2A1E05]">
+              <Command size={21} className="text-[#241C0C]" />
             </div>
 
             <span className="text-xl font-bold tracking-tight">
-              code<span className="text-[#245BFF]">pilot</span>
+              code<span className="text-[#8A6508]">pilot</span>
             </span>
           </button>
 
           <button
             onClick={() => setOpen(false)}
-            className="text-gray-400 hover:text-white lg:hidden"
+            className="text-[#6B5F45] hover:text-[#8A6508] lg:hidden"
           >
             <X size={21} />
           </button>
@@ -209,7 +209,7 @@ function Sidebar({ open, setOpen }) {
         {/* NAVIGATION */}
 
         <div className="px-4 pt-7">
-          <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
+          <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#7A6C4C]">
             Workspace
           </p>
 
@@ -227,19 +227,19 @@ function Sidebar({ open, setOpen }) {
                   }}
                   className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${
                     active
-                      ? "bg-[#245BFF]/15 font-semibold text-white"
-                      : "text-gray-400 hover:bg-white/[0.04] hover:text-white"
+                      ? "bg-[#C9A227]/15 font-semibold text-[#241C0C]"
+                      : "text-[#6B5F45] hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
                   }`}
                 >
                   <Icon
                     size={18}
-                    className={active ? "text-[#245BFF]" : ""}
+                    className={active ? "text-[#8A6508]" : ""}
                   />
 
                   {item.label}
 
                   {active && (
-                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#B6FF39]" />
+                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#B8860B]" />
                   )}
                 </button>
               );
@@ -252,7 +252,7 @@ function Sidebar({ open, setOpen }) {
         <div className="mt-auto p-4">
           <button
             onClick={() => navigate("/settings")}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-gray-400 hover:bg-white/[0.04] hover:text-white"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-[#6B5F45] hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
           >
             <Settings size={18} />
             Settings
@@ -260,7 +260,7 @@ function Sidebar({ open, setOpen }) {
 
           <button
             onClick={handleLogout}
-            className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-gray-400 hover:bg-white/[0.04] hover:text-white"
+            className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-[#6B5F45] hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
           >
             <LogOut size={18} />
             Sign out
@@ -288,7 +288,7 @@ function PreferenceToggle({
       aria-label={label}
       onClick={onClick}
       className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-        enabled ? "bg-[#245BFF]" : "bg-gray-700"
+        enabled ? "gt-gold" : "bg-[#DDD3BC]"
       }`}
     >
       <span
@@ -823,15 +823,15 @@ export default function Notifications() {
       value: globalStats.totalNotifications,
       note: "All your notifications",
       icon: Bell,
-      color: "text-[#245BFF]",
-      bg: "bg-[#245BFF]/10",
+      color: "text-[#8A6508]",
+      bg: "bg-[#C9A227]/10",
     },
     {
       title: "Unread",
       value: globalStats.unreadCount,
       note: "Notifications waiting for you",
       icon: Inbox,
-      color: "text-orange-400",
+      color: "text-orange-700",
       bg: "bg-orange-400/10",
     },
     {
@@ -839,8 +839,8 @@ export default function Notifications() {
       value: globalStats.readCount,
       note: "Notifications already read",
       icon: Check,
-      color: "text-[#B6FF39]",
-      bg: "bg-[#B6FF39]/10",
+      color: "text-green-700",
+      bg: "bg-green-500/10",
     },
   ];
 
@@ -849,7 +849,7 @@ export default function Notifications() {
   // ==========================================
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F5]">
+    <div className="gt-page min-h-screen text-[#241C0C]">
 
       <Sidebar
         open={sidebarOpen}
@@ -860,17 +860,17 @@ export default function Notifications() {
 
         {/* HEADER */}
 
-        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-white/[0.07] bg-[#08090B]/90 px-5 backdrop-blur-xl md:px-8">
+        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-[#C9A227]/25 bg-[#FFFDF8]/90 px-5 backdrop-blur-xl md:px-8">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="text-gray-400 hover:text-white lg:hidden"
+              className="text-[#6B5F45] hover:text-[#8A6508] lg:hidden"
             >
               <Menu size={23} />
             </button>
 
             <div>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-[#7A6C4C]">
                 Workspace /
               </p>
 
@@ -882,7 +882,7 @@ export default function Notifications() {
 
           <button
             onClick={() => navigate("/dashboard")}
-            className="rounded-xl border border-white/10 px-4 py-2.5 text-xs font-semibold text-gray-400 transition hover:bg-white/[0.05] hover:text-white"
+            className="rounded-xl border border-[#C9A227]/25 px-4 py-2.5 text-xs font-semibold text-[#6B5F45] transition hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
           >
             Back to dashboard
           </button>
@@ -896,17 +896,17 @@ export default function Notifications() {
 
           <section className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-center">
             <div>
-              <div className="mb-3 flex items-center gap-2 text-sm text-[#B6FF39]">
+              <div className="mb-3 flex items-center gap-2 text-sm text-[#8A6508]">
                 <Bell size={16} />
                 Your workspace updates
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
                 Notifications
-                <span className="text-[#245BFF]">.</span>
+                <span className="text-[#8A6508]">.</span>
               </h1>
 
-              <p className="mt-2 text-sm text-gray-400">
+              <p className="mt-2 text-sm text-[#6B5F45]">
                 Keep track of your coding activities and updates.
               </p>
             </div>
@@ -915,7 +915,7 @@ export default function Notifications() {
               <button
                 onClick={() => loadNotifications()}
                 disabled={loading}
-                className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-xs font-semibold text-gray-300 transition hover:bg-white/[0.05] disabled:opacity-50"
+                className="flex items-center gap-2 rounded-xl border border-[#C9A227]/25 px-4 py-3 text-xs font-semibold text-[#4A3F28] transition hover:bg-[#C9A227]/[0.08] disabled:opacity-50"
               >
                 <RefreshCw
                   size={15}
@@ -930,7 +930,7 @@ export default function Notifications() {
                   globalStats.unreadCount === 0 ||
                   actionLoading
                 }
-                className="flex items-center gap-2 rounded-xl bg-[#245BFF] px-4 py-3 text-xs font-semibold text-white transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center gap-2 rounded-xl gt-gold text-[#2A1E05] px-4 py-3 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <CheckCheck size={15} />
                 Mark all as read
@@ -942,13 +942,13 @@ export default function Notifications() {
           {/* NOTIFICATION ALERT PREFERENCES */}
           {/* ====================================== */}
 
-          <section className="mb-8 rounded-2xl border border-white/[0.07] bg-[#101216] p-5 md:p-6">
+          <section className="mb-8 rounded-2xl border border-[#C9A227]/25 bg-white p-5 md:p-6">
             <div className="mb-5">
               <h2 className="font-bold">
                 Notification preferences
               </h2>
 
-              <p className="mt-1 text-xs leading-5 text-gray-500">
+              <p className="mt-1 text-xs leading-5 text-[#7A6C4C]">
                 Choose how CodePilot alerts you about new updates.
               </p>
             </div>
@@ -957,18 +957,18 @@ export default function Notifications() {
 
               {/* SOUND ALERTS */}
 
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.07] bg-[#08090B] p-4">
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#245BFF]/10">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C9A227]/10">
                     {alertPreferences.soundEnabled ? (
                       <Volume2
                         size={20}
-                        className="text-[#245BFF]"
+                        className="text-[#8A6508]"
                       />
                     ) : (
                       <VolumeX
                         size={20}
-                        className="text-gray-500"
+                        className="text-[#7A6C4C]"
                       />
                     )}
                   </div>
@@ -978,7 +978,7 @@ export default function Notifications() {
                       Sound alerts
                     </h3>
 
-                    <p className="mt-1 text-[11px] leading-5 text-gray-500">
+                    <p className="mt-1 text-[11px] leading-5 text-[#7A6C4C]">
                       Play a sound when a new notification arrives.
                     </p>
                   </div>
@@ -993,18 +993,18 @@ export default function Notifications() {
 
               {/* DESKTOP ALERTS */}
 
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.07] bg-[#08090B] p-4">
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#B6FF39]/10">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#B8860B]/10">
                     {alertPreferences.desktopEnabled ? (
                       <Monitor
                         size={20}
-                        className="text-[#B6FF39]"
+                        className="text-[#8A6508]"
                       />
                     ) : (
                       <MonitorOff
                         size={20}
-                        className="text-gray-500"
+                        className="text-[#7A6C4C]"
                       />
                     )}
                   </div>
@@ -1014,7 +1014,7 @@ export default function Notifications() {
                       Desktop alerts
                     </h3>
 
-                    <p className="mt-1 text-[11px] leading-5 text-gray-500">
+                    <p className="mt-1 text-[11px] leading-5 text-[#7A6C4C]">
                       Show notifications outside the CodePilot tab.
                     </p>
                   </div>
@@ -1030,13 +1030,13 @@ export default function Notifications() {
 
             {/* PERMISSION STATUS */}
 
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-gray-500">
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-[#7A6C4C]">
               <ShieldCheck
                 size={14}
                 className={
                   desktopPermission === "granted"
-                    ? "text-[#B6FF39]"
-                    : "text-gray-500"
+                    ? "text-green-700"
+                    : "text-[#7A6C4C]"
                 }
               />
 
@@ -1055,7 +1055,7 @@ export default function Notifications() {
             {preferenceMessage && (
               <p
                 role="status"
-                className="mt-3 text-xs text-[#B6FF39]"
+                className="mt-3 text-xs text-[#8A6508]"
               >
                 {preferenceMessage}
               </p>
@@ -1064,17 +1064,17 @@ export default function Notifications() {
 
           {/* GLOBAL STATISTICS */}
 
-          <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <section className="gt-stagger mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {statistics.map((stat) => {
               const Icon = stat.icon;
 
               return (
                 <div
                   key={stat.title}
-                  className="rounded-2xl border border-white/[0.07] bg-[#101216] p-5"
+                  className="rounded-2xl border border-[#C9A227]/25 bg-white p-5"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-sm text-gray-400">
+                    <p className="text-sm text-[#6B5F45]">
                       {stat.title}
                     </p>
 
@@ -1087,7 +1087,7 @@ export default function Notifications() {
                     {stat.value}
                   </h3>
 
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-[#7A6C4C]">
                     {stat.note}
                   </p>
                 </div>
@@ -1097,17 +1097,17 @@ export default function Notifications() {
 
           {/* NOTIFICATION LIST PANEL */}
 
-          <section className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#101216]">
+          <section className="overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-white">
 
             {/* PANEL HEADER */}
 
-            <div className="flex flex-col justify-between gap-4 border-b border-white/[0.07] p-5 md:flex-row md:items-center">
+            <div className="flex flex-col justify-between gap-4 border-b border-[#C9A227]/25 p-5 md:flex-row md:items-center">
               <div>
                 <h2 className="font-bold">
                   All notifications
                 </h2>
 
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-[#7A6C4C]">
                   Search and filter your complete notification history.
                 </p>
               </div>
@@ -1118,7 +1118,7 @@ export default function Notifications() {
                   globalStats.totalNotifications === 0 ||
                   actionLoading
                 }
-                className="flex items-center gap-2 text-xs font-semibold text-red-400 transition hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex items-center gap-2 text-xs font-semibold text-red-700 transition hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Trash2 size={15} />
                 Clear all notifications
@@ -1127,7 +1127,7 @@ export default function Notifications() {
 
             {/* SEARCH AND FILTERS */}
 
-            <div className="flex flex-col gap-4 border-b border-white/[0.07] p-5">
+            <div className="flex flex-col gap-4 border-b border-[#C9A227]/25 p-5">
 
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
 
@@ -1136,21 +1136,21 @@ export default function Notifications() {
                 <div className="relative w-full lg:max-w-sm">
                   <Search
                     size={16}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#7A6C4C]"
                   />
 
                   <input
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder="Search all notifications..."
-                    className="w-full rounded-xl border border-white/10 bg-[#08090B] py-3 pl-9 pr-4 text-xs text-white outline-none transition focus:border-[#245BFF]"
+                    className="w-full rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] py-3 pl-9 pr-4 text-xs text-[#241C0C] outline-none transition focus:border-[#C9A227]"
                   />
 
                   {search && (
                     <button
                       onClick={() => setSearch("")}
                       aria-label="Clear search"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A6C4C] hover:text-[#8A6508]"
                     >
                       <X size={14} />
                     </button>
@@ -1169,8 +1169,8 @@ export default function Notifications() {
                       }}
                       className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
                         activeFilter === filter
-                          ? "bg-[#245BFF] text-white"
-                          : "border border-white/10 text-gray-400 hover:bg-white/[0.05] hover:text-white"
+                          ? "gt-gold text-[#2A1E05]"
+                          : "border border-[#C9A227]/25 text-[#6B5F45] hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
                       }`}
                     >
                       {filter}
@@ -1183,7 +1183,7 @@ export default function Notifications() {
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-[#7A6C4C]">
                     Filter by tool:
                   </span>
 
@@ -1193,7 +1193,7 @@ export default function Notifications() {
                       setTypeFilter(event.target.value);
                       setPage(1);
                     }}
-                    className="rounded-lg border border-white/10 bg-[#08090B] px-3 py-2 text-xs text-gray-300 outline-none focus:border-[#245BFF]"
+                    className="rounded-lg border border-[#C9A227]/25 bg-[#FFFDF8] px-3 py-2 text-xs text-[#4A3F28] outline-none focus:border-[#C9A227]"
                   >
                     <option value="All">All tools</option>
                     <option value="code_generated">Code Generator</option>
@@ -1216,7 +1216,7 @@ export default function Notifications() {
                       setTypeFilter("All");
                       setPage(1);
                     }}
-                    className="text-xs font-semibold text-[#245BFF] hover:text-blue-400"
+                    className="text-xs font-semibold text-[#8A6508] hover:text-[#5C4304]"
                   >
                     Clear filters
                   </button>
@@ -1229,7 +1229,7 @@ export default function Notifications() {
             {error && (
               <div
                 role="alert"
-                className="mx-5 mt-5 rounded-xl border border-red-500/20 bg-red-500/5 p-4 text-xs text-red-400"
+                className="mx-5 mt-5 rounded-xl border border-red-500/20 bg-red-500/5 p-4 text-xs text-red-700"
               >
                 {error}
               </div>
@@ -1238,8 +1238,8 @@ export default function Notifications() {
             {/* RESULTS COUNT */}
 
             {!loading && (
-              <div className="border-b border-white/[0.05] px-5 py-3">
-                <p className="text-[11px] text-gray-500">
+              <div className="border-b border-[#C9A227]/25 px-5 py-3">
+                <p className="text-[11px] text-[#7A6C4C]">
                   Showing {notifications.length} of {filteredTotal} matching notifications
                   {debouncedSearch
                     ? ` for "${debouncedSearch}"`
@@ -1250,10 +1250,10 @@ export default function Notifications() {
 
             {/* NOTIFICATION LIST */}
 
-            <div className="divide-y divide-white/[0.06]">
+            <div className="gt-stagger divide-y divide-[#C9A227]/25">
 
               {loading && (
-                <div className="p-10 text-center text-sm text-gray-500">
+                <div className="p-10 text-center text-sm text-[#7A6C4C]">
                   Loading notifications...
                 </div>
               )}
@@ -1262,10 +1262,10 @@ export default function Notifications() {
                 !error &&
                 notifications.length === 0 && (
                   <div className="flex flex-col items-center px-5 py-16 text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.04]">
+                    <div className="gt-bob flex h-16 w-16 items-center justify-center rounded-2xl bg-[#C9A227]/[0.08]">
                       <Inbox
                         size={30}
-                        className="text-gray-500"
+                        className="text-[#7A6C4C]"
                       />
                     </div>
 
@@ -1277,7 +1277,7 @@ export default function Notifications() {
                         : "No notifications yet"}
                     </h3>
 
-                    <p className="mt-2 max-w-sm text-xs leading-5 text-gray-500">
+                    <p className="mt-2 max-w-sm text-xs leading-5 text-[#7A6C4C]">
                       {(search.trim() ||
                         activeFilter !== "All" ||
                         typeFilter !== "All")
@@ -1295,10 +1295,10 @@ export default function Notifications() {
                   return (
                     <div
                       key={notification._id}
-                      className={`flex flex-col gap-4 p-5 transition hover:bg-white/[0.02] sm:flex-row sm:items-start ${
+                      className={`flex flex-col gap-4 p-5 transition hover:bg-[#C9A227]/[0.08] sm:flex-row sm:items-start ${
                         notification.isRead
                           ? ""
-                          : "bg-[#245BFF]/[0.035]"
+                          : "bg-[#C9A227]/[0.035]"
                       }`}
                     >
                       {/* ICON */}
@@ -1306,16 +1306,16 @@ export default function Notifications() {
                       <div
                         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
                           notification.isRead
-                            ? "bg-white/[0.05]"
-                            : "bg-[#245BFF]/15"
+                            ? "bg-[#C9A227]/[0.08]"
+                            : "bg-[#C9A227]/15"
                         }`}
                       >
                         <Icon
                           size={21}
                           className={
                             notification.isRead
-                              ? "text-gray-400"
-                              : "text-[#245BFF]"
+                              ? "text-[#6B5F45]"
+                              : "text-[#8A6508]"
                           }
                         />
                       </div>
@@ -1324,22 +1324,22 @@ export default function Notifications() {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-sm font-semibold text-white">
+                          <h3 className="text-sm font-semibold text-[#241C0C]">
                             {notification.title}
                           </h3>
 
                           {!notification.isRead && (
-                            <span className="rounded-full bg-[#245BFF]/15 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-blue-400">
+                            <span className="rounded-full bg-[#C9A227]/15 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-[#8A6508]">
                               New
                             </span>
                           )}
                         </div>
 
-                        <p className="mt-2 text-xs leading-6 text-gray-400">
+                        <p className="mt-2 text-xs leading-6 text-[#6B5F45]">
                           {notification.message}
                         </p>
 
-                        <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] text-gray-500">
+                        <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] text-[#7A6C4C]">
                           <span className="flex items-center gap-1.5">
                             <Clock size={12} />
                             {formatRelativeDate(notification.createdAt)}
@@ -1367,7 +1367,7 @@ export default function Notifications() {
                           onClick={() =>
                             handleOpenNotification(notification)
                           }
-                          className="rounded-lg border border-white/10 px-3 py-2 text-[10px] font-semibold text-gray-300 transition hover:bg-white/[0.06] hover:text-white"
+                          className="rounded-lg border border-[#C9A227]/25 px-3 py-2 text-[10px] font-semibold text-[#4A3F28] transition hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
                         >
                           Open
                         </button>
@@ -1377,7 +1377,7 @@ export default function Notifications() {
                             title="Mark as read"
                             aria-label="Mark as read"
                             onClick={() => handleMarkRead(notification)}
-                            className="rounded-lg border border-[#B6FF39]/20 p-2 text-[#B6FF39] transition hover:bg-[#B6FF39]/10"
+                            className="rounded-lg border border-green-600/30 p-2 text-green-700 transition hover:bg-green-50"
                           >
                             <Check size={15} />
                           </button>
@@ -1388,7 +1388,7 @@ export default function Notifications() {
                           aria-label="Delete notification"
                           disabled={actionLoading}
                           onClick={() => handleDelete(notification)}
-                          className="rounded-lg border border-red-500/20 p-2 text-red-400 transition hover:bg-red-500/10 disabled:opacity-40"
+                          className="rounded-lg border border-red-500/20 p-2 text-red-700 transition hover:bg-red-500/10 disabled:opacity-40"
                         >
                           <Trash2 size={15} />
                         </button>
@@ -1401,8 +1401,8 @@ export default function Notifications() {
             {/* PAGINATION */}
 
             {!loading && filteredTotal > 0 && (
-              <div className="flex flex-col justify-between gap-4 border-t border-white/[0.07] p-5 sm:flex-row sm:items-center">
-                <p className="text-xs text-gray-500">
+              <div className="flex flex-col justify-between gap-4 border-t border-[#C9A227]/25 p-5 sm:flex-row sm:items-center">
+                <p className="text-xs text-[#7A6C4C]">
                   Page {page} of {Math.max(totalPages, 1)}
                   {" · "}
                   {filteredTotal} matching notifications
@@ -1414,13 +1414,13 @@ export default function Notifications() {
                       setPage((previous) => Math.max(1, previous - 1))
                     }
                     disabled={page <= 1 || loading}
-                    className="flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-400 transition hover:bg-white/[0.05] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                    className="flex items-center gap-1 rounded-lg border border-[#C9A227]/25 px-3 py-2 text-xs text-[#6B5F45] transition hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508] disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <ChevronLeft size={15} />
                     Previous
                   </button>
 
-                  <span className="rounded-lg bg-[#245BFF]/15 px-3 py-2 text-xs font-bold text-[#245BFF]">
+                  <span className="rounded-lg bg-[#C9A227]/15 px-3 py-2 text-xs font-bold text-[#8A6508]">
                     {page}
                   </span>
 
@@ -1431,7 +1431,7 @@ export default function Notifications() {
                       )
                     }
                     disabled={page >= totalPages || loading}
-                    className="flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-400 transition hover:bg-white/[0.05] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                    className="flex items-center gap-1 rounded-lg border border-[#C9A227]/25 px-3 py-2 text-xs text-[#6B5F45] transition hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508] disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     Next
                     <ChevronRight size={15} />
@@ -1443,7 +1443,7 @@ export default function Notifications() {
 
           {/* FOOTER */}
 
-          <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-white/[0.07] pt-5 text-[11px] text-gray-600 sm:flex-row">
+          <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-[#C9A227]/25 pt-5 text-[11px] text-[#8C7D5A] sm:flex-row">
             <p>© 2026 CodePilot. Built for developers.</p>
             <p>Notifications Center</p>
           </footer>

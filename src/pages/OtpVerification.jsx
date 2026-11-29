@@ -15,7 +15,7 @@ import {
 
 import AuthBrand from "../components/auth/AuthBrand";
 
-const API_URL = "http://localhost:5001/api/auth";
+const API_URL = "/api/auth";
 
 export default function OtpVerification() {
   const location = useLocation();

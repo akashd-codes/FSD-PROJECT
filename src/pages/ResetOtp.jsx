@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -11,6 +10,7 @@ import {
 
 import AuthBrand from "../components/auth/AuthBrand";
 import { apiRequest } from "../utils/api";
+import "../styles/gold-theme.css";
 
 export default function ResetOtp() {
   const location = useLocation();
@@ -154,32 +154,34 @@ export default function ResetOtp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F5] flex flex-col">
-      <AuthBrand />
+    <div className="gt-page min-h-screen text-[#241C0C] flex flex-col">
+      <div className="gt-brand">
+        <AuthBrand />
+      </div>
 
       <main className="flex flex-1 items-center justify-center px-5 py-12">
-        <div className="w-full max-w-md">
-          <div className="rounded-2xl border border-white/10 bg-[#111318] p-8 shadow-2xl">
+        <div className="gt-stagger w-full max-w-md">
+          <div className="rounded-2xl border border-[#C9A227]/25 bg-white p-8 shadow-2xl shadow-[#8A6508]/10">
             <Link
               to="/forgot-password"
-              className="mb-8 inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white"
+              className="mb-8 inline-flex items-center gap-2 text-sm text-[#6B5F45] hover:text-[#8A6508]"
             >
               <ArrowLeft size={16} /> Back
             </Link>
 
-            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#245BFF]/15">
-              <ShieldCheck size={28} className="text-[#245BFF]" />
+            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C9A227]/15">
+              <ShieldCheck size={28} className="text-[#8A6508]" />
             </div>
 
             <h1 className="text-3xl font-bold">Verify your email</h1>
 
-            <p className="mt-3 text-sm leading-6 text-gray-400">
+            <p className="mt-3 text-sm leading-6 text-[#6B5F45]">
               Enter the six-digit code sent to your email address.
             </p>
 
             {email && (
-              <p className="mt-3 text-sm text-white">
-                <Mail size={15} className="mr-2 inline text-[#B6FF39]" />
+              <p className="mt-3 text-sm text-[#241C0C]">
+                <Mail size={15} className="mr-2 inline text-[#8A6508]" />
                 {email}
               </p>
             )}
@@ -201,13 +203,13 @@ export default function ResetOtp() {
                     }
                     onKeyDown={(e) => handleKeyDown(e, index)}
                     onPaste={handlePaste}
-                    className="h-14 w-12 rounded-xl border border-white/10 bg-[#08090B] text-center text-xl font-bold text-white outline-none focus:border-[#245BFF] disabled:opacity-60"
+                    className={`${digit ? "gt-filled " : ""}h-14 w-full min-w-0 max-w-12 rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] text-center text-xl font-bold text-[#241C0C] outline-none focus:border-[#C9A227] disabled:opacity-60`}
                   />
                 ))}
               </div>
 
               {error && (
-                <p role="alert" className="mt-4 text-sm text-red-400">
+                <p role="alert" className="mt-4 text-sm text-red-700">
                   {error}
                 </p>
               )}
@@ -215,18 +217,18 @@ export default function ResetOtp() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-[#245BFF] py-3 font-semibold hover:bg-blue-600 disabled:opacity-60"
+                className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl gt-gold text-[#2A1E05] py-3 font-semibold disabled:opacity-60"
               >
                 {loading ? "Verifying..." : "Verify OTP"}
                 {!loading && <ArrowRight size={18} />}
               </button>
             </form>
 
-            <div className="mt-6 text-center text-sm text-gray-400">
+            <div className="mt-6 text-center text-sm text-[#6B5F45]">
               {timeLeft > 0 ? (
                 <p>
                   Resend code in{" "}
-                  <span className="font-semibold text-[#B6FF39]">
+                  <span className="font-semibold text-[#8A6508]">
                     {timeLeft}s
                   </span>
                 </p>
@@ -234,7 +236,7 @@ export default function ResetOtp() {
                 <button
                   onClick={handleResend}
                   disabled={resending}
-                  className="inline-flex items-center gap-2 text-[#B6FF39] hover:underline disabled:opacity-60"
+                  className="inline-flex items-center gap-2 text-[#8A6508] hover:underline disabled:opacity-60"
                 >
                   <RefreshCw
                     size={15}

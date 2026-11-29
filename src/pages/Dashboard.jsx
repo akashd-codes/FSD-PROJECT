@@ -40,6 +40,7 @@ import {
   Terminal,
   Clock,
   RefreshCw,
+  GitBranch,
 } from "lucide-react";
 
 // ==========================================
@@ -67,6 +68,11 @@ const menuGroups = [
         label: "Test Case Generator",
         icon: FlaskConical,
         path: "/test-case-generator",
+      },
+      {
+        label: "Workflow Visualizer",
+        icon: GitBranch,
+        path: "/workflow-visualizer",
       },
     ],
   },
@@ -134,6 +140,14 @@ const quickActions = [
     icon: Terminal,
     accent: "steel",
     path: "/workspace",
+  },
+  {
+    kicker: "07 // FLOW",
+    title: "Workflow Visualizer",
+    description: "Understand any topic through a clear visual workflow.",
+    icon: GitBranch,
+    accent: "blue",
+    path: "/workflow-visualizer",
   },
 ];
 
@@ -1032,7 +1046,7 @@ function QuickActionLaunchers({ onNavigate }) {
         </div>
 
         <span className="hidden text-[10px] font-mono uppercase tracking-wider text-[#8C7D5A] sm:block">
-          Active Suite (6)
+          Active Suite (7)
         </span>
       </div>
 
@@ -1077,6 +1091,64 @@ function QuickActionLaunchers({ onNavigate }) {
             </button>
           );
         })}
+      </div>
+    </section>
+  );
+}
+
+function WorkflowStarter({ onStart }) {
+  const [topic, setTopic] = useState("");
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (!topic.trim()) return;
+    onStart(topic.trim());
+  }
+
+  return (
+    <section className="mb-8 overflow-hidden rounded-2xl border border-[#C9A227]/30 bg-gradient-to-br from-white via-[#FFFDF8] to-[#FFF7DF]">
+      <div className="grid gap-6 p-5 md:grid-cols-[1fr_1.2fr] md:items-center md:p-7">
+        <div>
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#C9A227]/25 bg-[#C9A227]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A6508]">
+            <GitBranch size={13} />
+            AI workflow studio
+          </div>
+          <h2 className="text-xl font-bold tracking-tight text-[#241C0C] sm:text-2xl">
+            Make complex topics easy to follow.
+          </h2>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#6B5F45]">
+            Enter a process or concept to get a visual, step-by-step explanation
+            with decision points and a key takeaway.
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <label htmlFor="dashboard-workflow-topic" className="sr-only">
+            Topic to visualize
+          </label>
+          <textarea
+            id="dashboard-workflow-topic"
+            value={topic}
+            onChange={(event) => setTopic(event.target.value)}
+            rows={2}
+            maxLength={3000}
+            placeholder="Try: How does an online payment work?"
+            className="w-full resize-y rounded-xl border border-[#C9A227]/30 bg-white px-4 py-3 text-sm text-[#241C0C] outline-none transition focus:border-[#C9A227] focus:ring-2 focus:ring-[#C9A227]/20"
+          />
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <p className="text-xs text-[#7A6C4C]">
+              AI explains each step in plain language.
+            </p>
+            <button
+              type="submit"
+              disabled={!topic.trim()}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C9A227] px-4 py-2.5 text-sm font-semibold text-[#241C0C] transition hover:bg-[#D9BC6A] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Visualize workflow
+              <ArrowUpRight size={15} />
+            </button>
+          </div>
+        </form>
       </div>
     </section>
   );
@@ -1882,6 +1954,13 @@ export default function Dashboard() {
           <ActivityMetricsStrip
             stats={activityStats}
             loading={activityLoading}
+          />
+
+          {/* WORKFLOW VISUALIZER ENTRY */}
+          <WorkflowStarter
+            onStart={(topic) =>
+              navigate("/workflow-visualizer", { state: { topic } })
+            }
           />
 
           {/* QUICK ACTION TOOL LAUNCHERS */}

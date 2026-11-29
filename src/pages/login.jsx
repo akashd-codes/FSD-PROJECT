@@ -13,7 +13,7 @@ import {
   Divider,
 } from "../components/auth/AuthShell";
 
-const API_URL = "http://localhost:5001/api/auth";
+const API_URL = "/api/auth";
 
 export default function Login() {
   const navigate = useNavigate();

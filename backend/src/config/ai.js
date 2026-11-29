@@ -1,8 +1,11 @@
 
 let geminiClient = null;
+let geminiTtsClient = null;
 
 const GEMINI_MODEL =
   process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const GEMINI_TTS_MODEL =
+  process.env.GEMINI_TTS_MODEL || "gemini-3.8-flash-tts";
 
 // ==========================================
 // INITIALIZE GEMINI CLIENT
@@ -123,11 +126,77 @@ const generateText = async ({
 };
 
 // ==========================================
+// GENERATE SPEECH AUDIO
+// ==========================================
+
+const generateSpeech = async ({ text, voice } = {}) => {
+  if (typeof text !== "string" || !text.trim()) {
+    throw new Error("A valid speech transcript is required.");
+  }
+
+  if (typeof voice !== "string" || !voice.trim()) {
+    throw new Error("A valid speech voice is required.");
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is missing.");
+  }
+
+  if (!geminiTtsClient) {
+    const { GoogleGenAI } = await import("@google/genai");
+    geminiTtsClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { apiVersion: "v1beta" },
+    });
+  }
+
+  const response = await geminiTtsClient.interactions.create({
+    model: GEMINI_TTS_MODEL,
+    input: [
+      {
+        type: "user_input",
+        content: [
+          {
+            type: "text",
+            text: text.trim(),
+            annotations: [
+              {
+                type: "speech_metadata",
+                style: "Clear, calm, friendly educational narration.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    response_format: { type: "audio" },
+    generation_config: {
+      speech_config: [{ voice: voice.trim() }],
+    },
+    store: false,
+  });
+
+  const audio = response.output_audio?.data;
+  if (typeof audio !== "string" || !audio) {
+    throw new Error("Gemini did not return speech audio.");
+  }
+
+  return {
+    audio,
+    mimeType: "audio/wav",
+    model: GEMINI_TTS_MODEL,
+  };
+};
+
+// ==========================================
 // EXPORT
 // ==========================================
 
 module.exports = {
   getGeminiClient,
   generateText,
+  generateSpeech,
   GEMINI_MODEL,
+  GEMINI_TTS_MODEL,
 };

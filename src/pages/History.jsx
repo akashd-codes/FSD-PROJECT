@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../utils/api.js";
@@ -27,6 +26,7 @@ import {
   Copy,
   Eye,
 } from "lucide-react";
+import "../styles/gold-theme.css";
 
 // ==========================================
 // CONFIGURATION
@@ -38,27 +38,27 @@ const activityTypes = {
   code_generated: {
     label: "Code Generation",
     icon: Code2,
-    color: "text-blue-400 bg-blue-400/10",
+    color: "text-sky-700 bg-sky-400/10",
   },
   bug_fixed: {
     label: "Debugging",
     icon: Bug,
-    color: "text-lime-400 bg-lime-400/10",
+    color: "text-green-700 bg-lime-400/15",
   },
   code_explained: {
     label: "Code Explanation",
     icon: BookOpen,
-    color: "text-purple-400 bg-purple-400/10",
+    color: "text-purple-700 bg-purple-400/10",
   },
   code_optimized: {
     label: "Code Optimization",
     icon: Zap,
-    color: "text-orange-400 bg-orange-400/10",
+    color: "text-orange-700 bg-orange-400/10",
   },
   code_reviewed: {
     label: "Code Review",
     icon: ShieldCheck,
-    color: "text-cyan-400 bg-cyan-400/10",
+    color: "text-cyan-700 bg-cyan-400/10",
   },
 };
 
@@ -563,7 +563,7 @@ function History() {
     ? activityTypes[selectedActivity.action] || {
         label: selectedActivity.action || "Activity",
         icon: FileCode2,
-        color: "text-gray-400 bg-white/10",
+        color: "text-[#6B5F45] bg-[#C9A227]/[0.08]",
       }
     : null;
 
@@ -574,21 +574,21 @@ function History() {
   // ==========================================
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F5]">
+    <div className="gt-page min-h-screen text-[#241C0C]">
 
       {/* HEADER */}
 
-      <header className="flex items-center justify-between border-b border-white/10 px-5 py-4 md:px-8">
+      <header className="flex items-center justify-between border-b border-[#C9A227]/25 px-5 py-4 md:px-8">
         <div className="flex items-center gap-3">
           <Link
             to="/dashboard"
-            className="rounded-lg border border-white/10 p-2 text-gray-400 hover:text-white"
+            className="rounded-lg border border-[#C9A227]/25 p-2 text-[#6B5F45] hover:text-[#8A6508]"
           >
             <ArrowLeft size={19} />
           </Link>
 
           <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-[#245BFF] p-2">
+            <div className="rounded-lg gt-gold text-[#2A1E05] p-2">
               <Code2 size={20} />
             </div>
 
@@ -598,7 +598,7 @@ function History() {
 
         <Link
           to="/dashboard"
-          className="text-sm text-gray-400 hover:text-white"
+          className="text-sm text-[#6B5F45] hover:text-[#8A6508]"
         >
           Dashboard
         </Link>
@@ -611,7 +611,7 @@ function History() {
         {/* TITLE */}
 
         <section className="mb-8">
-          <div className="mb-3 flex items-center gap-2 text-sm text-[#B6FF39]">
+          <div className="mb-3 flex items-center gap-2 text-sm text-[#8A6508]">
             <HistoryIcon size={16} />
             Activity Center
           </div>
@@ -620,22 +620,22 @@ function History() {
             Activity History
           </h1>
 
-          <p className="mt-3 text-sm text-gray-400">
+          <p className="mt-3 text-sm text-[#6B5F45]">
             View and manage your previous coding activities.
           </p>
         </section>
 
         {/* STATISTICS */}
 
-        <section className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <section className="gt-stagger mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
 
-          <div className="rounded-2xl border border-white/10 bg-[#101216] p-5">
+          <div className="rounded-2xl border border-[#C9A227]/25 bg-white p-5">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-[#6B5F45]">
                 Total Activities
               </p>
 
-              <Activity className="text-[#B6FF39]" size={20} />
+              <Activity className="text-[#8A6508]" size={20} />
             </div>
 
             <h2 className="mt-3 text-3xl font-bold">
@@ -643,30 +643,30 @@ function History() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#101216] p-5">
+          <div className="rounded-2xl border border-[#C9A227]/25 bg-white p-5">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-[#6B5F45]">
                 Tools Used
               </p>
 
-              <Code2 className="text-[#245BFF]" size={20} />
+              <Code2 className="text-[#8A6508]" size={20} />
             </div>
 
-            <h2 className="mt-3 text-3xl font-bold text-[#245BFF]">
+            <h2 className="mt-3 text-3xl font-bold text-[#8A6508]">
               {loading ? "—" : toolsUsed}
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#101216] p-5">
+          <div className="rounded-2xl border border-[#C9A227]/25 bg-white p-5">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-[#6B5F45]">
                 Matching Activities
               </p>
 
-              <Search className="text-purple-400" size={20} />
+              <Search className="text-[#B8860B]" size={20} />
             </div>
 
-            <h2 className="mt-3 text-3xl font-bold text-purple-400">
+            <h2 className="mt-3 text-3xl font-bold text-[#B8860B]">
               {loading ? "—" : pagination.totalActivities}
             </h2>
           </div>
@@ -682,7 +682,7 @@ function History() {
           <div className="relative">
             <Search
               size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#7A6C4C]"
             />
 
             <input
@@ -692,14 +692,14 @@ function History() {
                 setPage(1);
               }}
               placeholder="Search activity..."
-              className="w-full rounded-xl border border-white/10 bg-[#101216] py-3 pl-10 pr-4 text-sm outline-none focus:border-[#245BFF]"
+              className="w-full rounded-xl border border-[#C9A227]/25 bg-white py-3 pl-10 pr-4 text-sm outline-none focus:border-[#C9A227]"
             />
           </div>
 
           {/* TOOL FILTER */}
 
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#101216] px-3">
-            <Filter size={17} className="text-gray-500" />
+          <div className="gt-field flex items-center gap-2 rounded-xl border border-[#C9A227]/25 bg-white px-3">
+            <Filter size={17} className="text-[#7A6C4C]" />
 
             <select
               value={filter}
@@ -707,7 +707,7 @@ function History() {
                 setFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full bg-transparent py-3 text-sm text-gray-300 outline-none"
+              className="w-full bg-transparent py-3 text-sm text-[#4A3F28] outline-none"
             >
               <option value="All">All Activities</option>
 
@@ -721,8 +721,8 @@ function History() {
 
           {/* DATE FILTER */}
 
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#101216] px-3">
-            <CalendarDays size={17} className="text-[#B6FF39]" />
+          <div className="gt-field flex items-center gap-2 rounded-xl border border-[#C9A227]/25 bg-white px-3">
+            <CalendarDays size={17} className="text-[#8A6508]" />
 
             <select
               value={dateFilter}
@@ -730,7 +730,7 @@ function History() {
                 setDateFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full bg-transparent py-3 text-sm text-gray-300 outline-none"
+              className="w-full bg-transparent py-3 text-sm text-[#4A3F28] outline-none"
             >
               <option value="All">All Time</option>
               <option value="Today">Today</option>
@@ -746,7 +746,7 @@ function History() {
         {successMessage && (
           <div
             role="status"
-            className="mb-5 rounded-xl border border-[#B6FF39]/20 bg-[#B6FF39]/10 p-3 text-sm text-[#B6FF39]"
+            className="mb-5 rounded-xl border border-green-600/25 bg-green-50 p-3 text-sm text-green-700"
           >
             {successMessage}
           </div>
@@ -755,7 +755,7 @@ function History() {
         {error && (
           <div
             role="alert"
-            className="mb-5 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400"
+            className="mb-5 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-700"
           >
             {error}
 
@@ -770,18 +770,18 @@ function History() {
 
         {/* ACTIVITY LIST */}
 
-        <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#101216]">
+        <section className="overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-white">
 
           {/* SECTION HEADER */}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C9A227]/25 p-5">
 
             <div>
               <h2 className="font-semibold">
                 Recent Activities
               </h2>
 
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-[#7A6C4C]">
                 Showing {firstItem}-{lastItem} of{" "}
                 {pagination.totalActivities} activities
               </p>
@@ -794,7 +794,7 @@ function History() {
               <button
                 onClick={refreshHistory}
                 disabled={loading}
-                className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-300 hover:bg-white/5 disabled:opacity-40"
+                className="flex items-center gap-2 rounded-lg border border-[#C9A227]/25 px-3 py-2 text-xs text-[#4A3F28] hover:bg-[#C9A227]/[0.08] disabled:opacity-40"
               >
                 <RefreshCw
                   size={15}
@@ -812,7 +812,7 @@ function History() {
                   loading ||
                   actionLoading === "export"
                 }
-                className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-300 hover:bg-white/5 disabled:opacity-40"
+                className="flex items-center gap-2 rounded-lg border border-[#C9A227]/25 px-3 py-2 text-xs text-[#4A3F28] hover:bg-[#C9A227]/[0.08] disabled:opacity-40"
               >
                 <Download size={15} />
 
@@ -827,7 +827,7 @@ function History() {
                   pagination.totalActivities === 0 ||
                   actionLoading === "clear"
                 }
-                className="flex items-center gap-2 rounded-lg border border-red-500/20 px-3 py-2 text-xs text-red-400 hover:bg-red-500/10 disabled:opacity-40"
+                className="flex items-center gap-2 rounded-lg border border-red-500/20 px-3 py-2 text-xs text-red-700 hover:bg-red-500/10 disabled:opacity-40"
               >
                 <Trash2 size={15} />
 
@@ -839,15 +839,15 @@ function History() {
 
           {/* ACTIVITY CONTENT */}
 
-          <div className="divide-y divide-white/[0.07]">
+          <div className="gt-stagger divide-y divide-[#C9A227]/25">
 
             {/* LOADING */}
 
             {loading && (
               <div className="py-16 text-center">
-                <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-white/10 border-t-[#245BFF]" />
+                <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#C9A227]/25 border-t-[#C9A227]" />
 
-                <p className="mt-4 text-sm text-gray-500">
+                <p className="mt-4 text-sm text-[#7A6C4C]">
                   Loading your activity history...
                 </p>
               </div>
@@ -862,7 +862,7 @@ function History() {
                   activityTypes[activity.action] || {
                     label: activity.action || "Activity",
                     icon: FileCode2,
-                    color: "text-gray-400 bg-white/10",
+                    color: "text-[#6B5F45] bg-[#C9A227]/[0.08]",
                   };
 
                 const Icon = config.icon;
@@ -870,14 +870,14 @@ function History() {
                 return (
                   <div
                     key={activity._id}
-                    className="flex flex-col gap-4 p-5 transition hover:bg-white/[0.02] sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-4 p-5 transition hover:bg-[#C9A227]/[0.08] sm:flex-row sm:items-center sm:justify-between"
                   >
                     {/* ACTIVITY INFORMATION */}
 
                     <button
                       type="button"
                       onClick={() => openActivityDetails(activity)}
-                      className="flex min-w-0 flex-1 items-start gap-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#245BFF] rounded-xl"
+                      className="flex min-w-0 flex-1 items-start gap-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227] rounded-xl"
                     >
                       <div className={`rounded-xl p-3 ${config.color}`}>
                         <Icon size={20} />
@@ -888,22 +888,22 @@ function History() {
                           {activity.title}
                         </h3>
 
-                        <p className="mt-1 text-sm leading-6 text-gray-500">
+                        <p className="mt-1 text-sm leading-6 text-[#7A6C4C]">
                           {activity.description || "No description available."}
                         </p>
 
                         <div className="mt-3 flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-gray-400">
+                          <span className="rounded-full bg-[#C9A227]/[0.08] px-3 py-1 text-xs text-[#6B5F45]">
                             {config.label}
                           </span>
 
                           {activity.project?.name && (
-                            <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-gray-400">
+                            <span className="rounded-full bg-[#C9A227]/[0.08] px-3 py-1 text-xs text-[#6B5F45]">
                               {activity.project.name}
                             </span>
                           )}
 
-                          <span className="flex items-center gap-1 text-xs text-[#245BFF]">
+                          <span className="flex items-center gap-1 text-xs text-[#8A6508]">
                             <Eye size={13} />
                             View details
                           </span>
@@ -915,7 +915,7 @@ function History() {
 
                     <div className="flex items-center justify-between gap-4 sm:justify-end">
 
-                      <span className="flex items-center gap-2 whitespace-nowrap text-xs text-gray-500">
+                      <span className="flex items-center gap-2 whitespace-nowrap text-xs text-[#7A6C4C]">
                         <Clock3 size={14} />
                         {formatDate(activity.createdAt)}
                       </span>
@@ -927,7 +927,7 @@ function History() {
                           actionLoading === "export"
                         }
                         title="Delete activity"
-                        className="rounded-lg p-2 text-gray-500 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-40"
+                        className="rounded-lg p-2 text-[#7A6C4C] hover:bg-red-500/10 hover:text-red-800 disabled:opacity-40"
                       >
                         <Trash2 size={17} />
                       </button>
@@ -945,14 +945,14 @@ function History() {
                 <div className="py-16 text-center">
                   <FileCode2
                     size={35}
-                    className="mx-auto mb-4 text-gray-500"
+                    className="gt-bob mx-auto mb-4 text-[#7A6C4C]"
                   />
 
                   <h3 className="font-semibold">
                     No activities found
                   </h3>
 
-                  <p className="mt-2 text-sm text-gray-500">
+                  <p className="mt-2 text-sm text-[#7A6C4C]">
                     Try another search or filter, or start using a coding tool.
                   </p>
                 </div>
@@ -963,9 +963,9 @@ function History() {
           {/* PAGINATION */}
 
           {!loading && !error && pagination.totalPages > 1 && (
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#C9A227]/25 p-5">
 
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-[#7A6C4C]">
                 Page {page} of {pagination.totalPages}
               </p>
 
@@ -976,7 +976,7 @@ function History() {
                 <button
                   onClick={() => goToPage(page - 1)}
                   disabled={!pagination.hasPreviousPage}
-                  className="flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-300 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
+                  className="flex items-center gap-1 rounded-lg border border-[#C9A227]/25 px-3 py-2 text-xs text-[#4A3F28] hover:bg-[#C9A227]/[0.08] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <ChevronLeft size={15} />
                   Previous
@@ -988,13 +988,13 @@ function History() {
                   <>
                     <button
                       onClick={() => goToPage(1)}
-                      className="rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-300 hover:bg-white/5"
+                      className="rounded-lg border border-[#C9A227]/25 px-3 py-2 text-xs text-[#4A3F28] hover:bg-[#C9A227]/[0.08]"
                     >
                       1
                     </button>
 
                     {pageNumbers[0] > 2 && (
-                      <span className="px-1 text-gray-500">
+                      <span className="px-1 text-[#7A6C4C]">
                         ...
                       </span>
                     )}
@@ -1010,8 +1010,8 @@ function History() {
                     aria-current={page === number ? "page" : undefined}
                     className={`rounded-lg border px-3 py-2 text-xs transition ${
                       page === number
-                        ? "border-[#245BFF] bg-[#245BFF] text-white"
-                        : "border-white/10 text-gray-300 hover:bg-white/5"
+                        ? "border-[#C9A227] gt-gold text-[#2A1E05]"
+                        : "border-[#C9A227]/25 text-[#4A3F28] hover:bg-[#C9A227]/[0.08]"
                     }`}
                   >
                     {number}
@@ -1026,14 +1026,14 @@ function History() {
                     <>
                       {pageNumbers[pageNumbers.length - 1] <
                         pagination.totalPages - 1 && (
-                        <span className="px-1 text-gray-500">
+                        <span className="px-1 text-[#7A6C4C]">
                           ...
                         </span>
                       )}
 
                       <button
                         onClick={() => goToPage(pagination.totalPages)}
-                        className="rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-300 hover:bg-white/5"
+                        className="rounded-lg border border-[#C9A227]/25 px-3 py-2 text-xs text-[#4A3F28] hover:bg-[#C9A227]/[0.08]"
                       >
                         {pagination.totalPages}
                       </button>
@@ -1045,7 +1045,7 @@ function History() {
                 <button
                   onClick={() => goToPage(page + 1)}
                   disabled={!pagination.hasNextPage}
-                  className="flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-300 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-30"
+                  className="flex items-center gap-1 rounded-lg border border-[#C9A227]/25 px-3 py-2 text-xs text-[#4A3F28] hover:bg-[#C9A227]/[0.08] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   Next
                   <ChevronRight size={15} />
@@ -1059,7 +1059,7 @@ function History() {
 
         {/* FOOTER */}
 
-        <footer className="mt-10 border-t border-white/10 pt-5 text-center text-xs text-gray-600">
+        <footer className="mt-10 border-t border-[#C9A227]/25 pt-5 text-center text-xs text-[#8C7D5A]">
           © 2026 CodePilot. Built for developers.
         </footer>
 
@@ -1071,7 +1071,7 @@ function History() {
 
       {selectedActivity && selectedConfig && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#3A2E14]/45 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closeActivityDetails();
@@ -1082,12 +1082,12 @@ function History() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="activity-modal-title"
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-[#101216] shadow-2xl"
+            className="gt-pop max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#C9A227]/25 bg-white shadow-2xl shadow-[#8A6508]/10"
           >
 
             {/* MODAL HEADER */}
 
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#101216] p-5">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#C9A227]/25 bg-white p-5">
               <div className="flex items-center gap-3">
                 <div className={`rounded-xl p-3 ${selectedConfig.color}`}>
                   {SelectedIcon && <SelectedIcon size={21} />}
@@ -1101,7 +1101,7 @@ function History() {
                     Activity Details
                   </h2>
 
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-[#7A6C4C]">
                     Complete activity information
                   </p>
                 </div>
@@ -1110,7 +1110,7 @@ function History() {
               <button
                 onClick={closeActivityDetails}
                 aria-label="Close activity details"
-                className="rounded-lg border border-white/10 p-2 text-gray-400 transition hover:bg-white/5 hover:text-white"
+                className="rounded-lg border border-[#C9A227]/25 p-2 text-[#6B5F45] transition hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
               >
                 <X size={19} />
               </button>
@@ -1123,11 +1123,11 @@ function History() {
               {/* ACTIVITY TITLE */}
 
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#7A6C4C]">
                   Activity Title
                 </p>
 
-                <h3 className="text-xl font-bold text-white">
+                <h3 className="text-xl font-bold text-[#241C0C]">
                   {selectedActivity.title || "Untitled activity"}
                 </h3>
 
@@ -1136,21 +1136,21 @@ function History() {
                 </span>
               </div>
 
-              <div className="h-px bg-white/10" />
+              <div className="h-px bg-[#C9A227]/[0.08]" />
 
               {/* DESCRIPTION */}
 
               <div>
                 <div className="mb-3 flex items-center gap-2">
-                  <FileCode2 size={17} className="text-[#245BFF]" />
+                  <FileCode2 size={17} className="text-[#8A6508]" />
 
-                  <h3 className="text-sm font-semibold text-gray-300">
+                  <h3 className="text-sm font-semibold text-[#4A3F28]">
                     Description
                   </h3>
                 </div>
 
-                <div className="rounded-xl border border-white/10 bg-[#08090B] p-4">
-                  <p className="whitespace-pre-wrap break-words text-sm leading-7 text-gray-400">
+                <div className="rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4">
+                  <p className="whitespace-pre-wrap break-words text-sm leading-7 text-[#6B5F45]">
                     {selectedActivity.description ||
                       "No description was saved for this activity."}
                   </p>
@@ -1159,14 +1159,14 @@ function History() {
 
               {selectedActivity.action === "code_explained" &&
                 selectedActivity.details?.explanation && (
-                  <div className="rounded-xl border border-purple-400/20 bg-purple-400/[0.04] p-4">
-                    <h3 className="text-sm font-semibold text-purple-300">
+                  <div className="rounded-xl border border-purple-400/30 bg-purple-400/[0.04] p-4">
+                    <h3 className="text-sm font-semibold text-purple-800">
                       Saved code explanation
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-gray-400">
+                    <p className="mt-2 text-sm leading-6 text-[#6B5F45]">
                       {selectedActivity.details.explanation.summary}
                     </p>
-                    <p className="mt-2 text-xs text-gray-500">
+                    <p className="mt-2 text-xs text-[#7A6C4C]">
                       {selectedActivity.details.language} ·{" "}
                       {selectedActivity.details.level}
                     </p>
@@ -1181,7 +1181,7 @@ function History() {
                           },
                         });
                       }}
-                      className="mt-4 rounded-lg border border-purple-400/20 px-4 py-2 text-xs text-purple-300 hover:bg-purple-400/10"
+                      className="mt-4 rounded-lg border border-purple-400/20 px-4 py-2 text-xs text-purple-800 hover:bg-purple-400/10"
                     >
                       Reopen explanation
                     </button>
@@ -1191,7 +1191,7 @@ function History() {
               {/* ACTIVITY INFORMATION */}
 
               <div>
-                <h3 className="mb-4 text-sm font-semibold text-gray-300">
+                <h3 className="mb-4 text-sm font-semibold text-[#4A3F28]">
                   Activity Information
                 </h3>
 
@@ -1199,60 +1199,60 @@ function History() {
 
                   {/* TOOL */}
 
-                  <div className="rounded-xl border border-white/10 bg-[#08090B] p-4">
-                    <div className="mb-2 flex items-center gap-2 text-gray-500">
+                  <div className="rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4">
+                    <div className="mb-2 flex items-center gap-2 text-[#7A6C4C]">
                       <Code2 size={15} />
                       <span className="text-xs">Tool Used</span>
                     </div>
 
-                    <p className="text-sm font-medium text-white">
+                    <p className="text-sm font-medium text-[#241C0C]">
                       {selectedConfig.label}
                     </p>
                   </div>
 
                   {/* DATE */}
 
-                  <div className="rounded-xl border border-white/10 bg-[#08090B] p-4">
-                    <div className="mb-2 flex items-center gap-2 text-gray-500">
+                  <div className="rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4">
+                    <div className="mb-2 flex items-center gap-2 text-[#7A6C4C]">
                       <CalendarDays size={15} />
                       <span className="text-xs">Date and Time</span>
                     </div>
 
-                    <p className="text-sm font-medium leading-6 text-white">
+                    <p className="text-sm font-medium leading-6 text-[#241C0C]">
                       {formatFullDate(selectedActivity.createdAt)}
                     </p>
                   </div>
 
                   {/* PROJECT */}
 
-                  <div className="rounded-xl border border-white/10 bg-[#08090B] p-4 sm:col-span-2">
-                    <div className="mb-2 flex items-center gap-2 text-gray-500">
+                  <div className="rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4 sm:col-span-2">
+                    <div className="mb-2 flex items-center gap-2 text-[#7A6C4C]">
                       <FolderKanban size={15} />
                       <span className="text-xs">Associated Project</span>
                     </div>
 
-                    <p className="text-sm font-medium text-white">
+                    <p className="text-sm font-medium text-[#241C0C]">
                       {selectedActivity.project?.name || "No project associated"}
                     </p>
                   </div>
 
                   {/* ACTIVITY ID */}
 
-                  <div className="rounded-xl border border-white/10 bg-[#08090B] p-4 sm:col-span-2">
-                    <div className="mb-2 flex items-center gap-2 text-gray-500">
+                  <div className="rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4 sm:col-span-2">
+                    <div className="mb-2 flex items-center gap-2 text-[#7A6C4C]">
                       <FileCode2 size={15} />
                       <span className="text-xs">Activity ID</span>
                     </div>
 
                     <div className="flex items-center justify-between gap-3">
-                      <p className="break-all font-mono text-xs text-gray-400">
+                      <p className="break-all font-mono text-xs text-[#6B5F45]">
                         {selectedActivity._id}
                       </p>
 
                       <button
                         onClick={() => copyActivityId(selectedActivity._id)}
                         title="Copy Activity ID"
-                        className="shrink-0 rounded-lg border border-white/10 p-2 text-gray-400 transition hover:bg-white/5 hover:text-white"
+                        className="shrink-0 rounded-lg border border-[#C9A227]/25 p-2 text-[#6B5F45] transition hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
                       >
                         <Copy size={15} />
                       </button>
@@ -1264,12 +1264,12 @@ function History() {
 
               {/* MODAL FOOTER */}
 
-              <div className="flex flex-col-reverse gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col-reverse gap-3 border-t border-[#C9A227]/25 pt-5 sm:flex-row sm:items-center sm:justify-between">
 
                 <button
                   onClick={() => deleteActivity(selectedActivity._id)}
                   disabled={actionLoading === selectedActivity._id}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-red-500/20 px-4 py-3 text-sm text-red-400 transition hover:bg-red-500/10 disabled:opacity-40"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-red-500/20 px-4 py-3 text-sm text-red-700 transition hover:bg-red-500/10 disabled:opacity-40"
                 >
                   <Trash2 size={16} />
                   Delete Activity
@@ -1277,7 +1277,7 @@ function History() {
 
                 <button
                   onClick={closeActivityDetails}
-                  className="rounded-xl bg-[#245BFF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-600"
+                  className="rounded-xl gt-gold text-[#2A1E05] px-5 py-3 text-sm font-semibold transition"
                 >
                   Close Details
                 </button>

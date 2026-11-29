@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -15,6 +14,7 @@ import {
   CheckCircle2,
   Monitor,
 } from "lucide-react";
+import "../styles/gold-theme.css";
 
 function Settings() {
   const [activeTab, setActiveTab] = useState("Profile");
@@ -51,18 +51,18 @@ function Settings() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F5]">
-      <header className="flex items-center justify-between border-b border-white/10 px-5 py-4 md:px-8">
+    <div className="gt-page min-h-screen text-[#241C0C]">
+      <header className="flex items-center justify-between border-b border-[#C9A227]/25 px-5 py-4 md:px-8">
         <div className="flex items-center gap-3">
           <Link
             to="/dashboard"
-            className="rounded-lg border border-white/10 p-2 text-gray-400 hover:text-white"
+            className="rounded-lg border border-[#C9A227]/25 p-2 text-[#6B5F45] hover:text-[#8A6508]"
           >
             <ArrowLeft size={19} />
           </Link>
 
           <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-[#245BFF] p-2">
+            <div className="rounded-lg gt-gold text-[#2A1E05] p-2">
               <Code2 size={20} />
             </div>
             <span className="text-xl font-bold">codepilot</span>
@@ -71,7 +71,7 @@ function Settings() {
 
         <Link
           to="/dashboard"
-          className="text-sm text-gray-400 hover:text-white"
+          className="text-sm text-[#6B5F45] hover:text-[#8A6508]"
         >
           Dashboard
         </Link>
@@ -79,17 +79,17 @@ function Settings() {
 
       <main className="mx-auto max-w-6xl px-5 py-8 md:px-8">
         <div className="mb-8">
-          <p className="mb-3 text-sm text-[#B6FF39]">
+          <p className="mb-3 text-sm text-[#8A6508]">
             Workspace Preferences
           </p>
           <h1 className="text-3xl font-bold md:text-4xl">Settings</h1>
-          <p className="mt-3 text-sm text-gray-400">
+          <p className="mt-3 text-sm text-[#6B5F45]">
             Manage your profile and customize your CodePilot experience.
           </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
-          <aside className="h-fit rounded-2xl border border-white/10 bg-[#101216] p-3">
+          <aside className="h-fit rounded-2xl border border-[#C9A227]/25 bg-white p-3">
             {tabs.map((tab) => {
               const Icon = tab.icon;
 
@@ -99,8 +99,8 @@ function Settings() {
                   onClick={() => setActiveTab(tab.name)}
                   className={`mb-1 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm transition ${
                     activeTab === tab.name
-                      ? "bg-[#245BFF]/15 font-semibold text-white"
-                      : "text-gray-400 hover:bg-white/5 hover:text-white"
+                      ? "bg-[#C9A227]/15 font-semibold text-[#241C0C]"
+                      : "text-[#6B5F45] hover:bg-[#C9A227]/[0.08] hover:text-[#8A6508]"
                   }`}
                 >
                   <Icon size={18} />
@@ -110,22 +110,22 @@ function Settings() {
             })}
           </aside>
 
-          <section className="rounded-2xl border border-white/10 bg-[#101216] p-5 md:p-7">
+          <section className="rounded-2xl border border-[#C9A227]/25 bg-white p-5 md:p-7">
             {activeTab === "Profile" && (
-              <div>
+              <div className="gt-stagger">
                 <h2 className="text-xl font-bold">Profile Information</h2>
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#7A6C4C]">
                   Update your personal account information.
                 </p>
 
                 <div className="my-7 flex items-center gap-4">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#245BFF]/20 text-2xl font-bold text-[#B6FF39]">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#C9A227]/20 text-2xl font-bold text-[#8A6508]">
                     {name.charAt(0).toUpperCase() || "D"}
                   </div>
 
                   <div>
                     <p className="font-semibold">{name || "Developer"}</p>
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-[#7A6C4C]">
                       CodePilot member
                     </p>
                   </div>
@@ -133,37 +133,37 @@ function Settings() {
 
                 <div className="space-y-5">
                   <div>
-                    <label className="mb-2 block text-sm text-gray-400">
+                    <label className="mb-2 block text-sm text-[#6B5F45]">
                       Full name
                     </label>
                     <input
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-[#08090B] p-3 text-sm outline-none focus:border-[#245BFF]"
+                      className="w-full rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-3 text-sm outline-none focus:border-[#C9A227]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm text-gray-400">
+                    <label className="mb-2 block text-sm text-[#6B5F45]">
                       Email address
                     </label>
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-[#08090B] p-3 text-sm outline-none focus:border-[#245BFF]"
+                      className="w-full rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-3 text-sm outline-none focus:border-[#C9A227]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm text-gray-400">
+                    <label className="mb-2 block text-sm text-[#6B5F45]">
                       About me
                     </label>
                     <textarea
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
                       rows={4}
-                      className="w-full resize-none rounded-xl border border-white/10 bg-[#08090B] p-3 text-sm outline-none focus:border-[#245BFF]"
+                      className="w-full resize-none rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-3 text-sm outline-none focus:border-[#C9A227]"
                     />
                   </div>
                 </div>
@@ -171,9 +171,9 @@ function Settings() {
             )}
 
             {activeTab === "Appearance" && (
-              <div>
+              <div className="gt-stagger">
                 <h2 className="text-xl font-bold">Appearance</h2>
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#7A6C4C]">
                   Choose how CodePilot looks on your device.
                 </p>
 
@@ -189,13 +189,13 @@ function Settings() {
                         onClick={() => setTheme(item)}
                         className={`rounded-xl border p-4 text-left transition ${
                           theme === item
-                            ? "border-[#245BFF] bg-[#245BFF]/10"
-                            : "border-white/10 bg-[#08090B]"
+                            ? "border-[#C9A227] bg-[#C9A227]/10"
+                            : "border-[#C9A227]/25 bg-[#FFFDF8]"
                         }`}
                       >
-                        <Monitor size={22} className="mb-4 text-[#245BFF]" />
+                        <Monitor size={22} className="mb-4 text-[#8A6508]" />
                         <p className="font-semibold">{item} Mode</p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-[#7A6C4C]">
                           {item === "Dark"
                             ? "Comfortable dark interface"
                             : "Bright interface for daytime"}
@@ -204,7 +204,7 @@ function Settings() {
                     ))}
                   </div>
 
-                  <p className="mt-4 text-xs text-gray-500">
+                  <p className="mt-4 text-xs text-[#7A6C4C]">
                     Theme selection is currently a preview preference. The
                     application theme will be connected later.
                   </p>
@@ -213,9 +213,9 @@ function Settings() {
             )}
 
             {activeTab === "Notifications" && (
-              <div>
+              <div className="gt-stagger">
                 <h2 className="text-xl font-bold">Notifications</h2>
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#7A6C4C]">
                   Control which notifications you want to receive.
                 </p>
 
@@ -239,13 +239,13 @@ function Settings() {
                   ].map((item) => (
                     <div
                       key={item.key}
-                      className="flex items-center justify-between gap-4 border-b border-white/10 pb-5"
+                      className="flex items-center justify-between gap-4 border-b border-[#C9A227]/25 pb-5"
                     >
                       <div>
                         <h3 className="text-sm font-semibold">
                           {item.title}
                         </h3>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-[#7A6C4C]">
                           {item.description}
                         </p>
                       </div>
@@ -254,8 +254,8 @@ function Settings() {
                         onClick={() => toggleNotification(item.key)}
                         className={`relative h-6 w-11 shrink-0 rounded-full transition ${
                           notifications[item.key]
-                            ? "bg-[#245BFF]"
-                            : "bg-gray-700"
+                            ? "gt-gold text-[#2A1E05]"
+                            : "bg-[#DDD3BC]"
                         }`}
                         aria-label={`Toggle ${item.title}`}
                       >
@@ -274,14 +274,14 @@ function Settings() {
             )}
 
             {activeTab === "Security" && (
-              <div>
+              <div className="gt-stagger">
                 <h2 className="text-xl font-bold">Security Settings</h2>
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-[#7A6C4C]">
                   Manage your account password.
                 </p>
 
                 <div className="mt-7">
-                  <label className="mb-2 block text-sm text-gray-400">
+                  <label className="mb-2 block text-sm text-[#6B5F45]">
                     New password
                   </label>
 
@@ -291,13 +291,13 @@ function Settings() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter a new password"
-                      className="w-full rounded-xl border border-white/10 bg-[#08090B] p-3 pr-12 text-sm outline-none focus:border-[#245BFF]"
+                      className="w-full rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-3 pr-12 text-sm outline-none focus:border-[#C9A227]"
                     />
 
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7A6C4C]"
                     >
                       {showPassword ? (
                         <EyeOff size={18} />
@@ -307,13 +307,13 @@ function Settings() {
                     </button>
                   </div>
 
-                  <p className="mt-2 text-xs text-gray-500">
+                  <p className="mt-2 text-xs text-[#7A6C4C]">
                     Use at least 8 characters with uppercase, lowercase,
                     number, and special character.
                   </p>
 
                   <div className="mt-5 rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4">
-                    <p className="text-xs leading-5 text-yellow-400">
+                    <p className="text-xs leading-5 text-amber-800">
                       Password changes are not connected to a real account
                       yet. Backend authentication is required.
                     </p>
@@ -322,9 +322,9 @@ function Settings() {
               </div>
             )}
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#C9A227]/25 pt-6">
               {saved && (
-                <span className="flex items-center gap-2 text-sm text-[#B6FF39]">
+                <span className="flex items-center gap-2 text-sm text-green-700">
                   <CheckCircle2 size={17} />
                   Settings saved locally
                 </span>
@@ -332,7 +332,7 @@ function Settings() {
 
               <button
                 onClick={saveSettings}
-                className="ml-auto flex items-center gap-2 rounded-xl bg-[#245BFF] px-5 py-3 text-sm font-semibold hover:bg-blue-600"
+                className="ml-auto flex items-center gap-2 rounded-xl gt-gold text-[#2A1E05] px-5 py-3 text-sm font-semibold"
               >
                 <Save size={17} />
                 Save Changes
@@ -341,7 +341,7 @@ function Settings() {
           </section>
         </div>
 
-        <footer className="mt-10 border-t border-white/10 pt-5 text-center text-xs text-gray-600">
+        <footer className="mt-10 border-t border-[#C9A227]/25 pt-5 text-center text-xs text-[#8C7D5A]">
           © 2026 CodePilot. Built for developers.
         </footer>
       </main>

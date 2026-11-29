@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -12,6 +11,7 @@ import {
 
 import AuthBrand from "../components/auth/AuthBrand";
 import { apiRequest } from "../utils/api";
+import "../styles/gold-theme.css";
 
 export default function ResetPassword() {
   const location = useLocation();
@@ -91,17 +91,19 @@ export default function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F5]">
-      <AuthBrand />
+    <div className="gt-page min-h-screen text-[#241C0C]">
+      <div className="gt-brand">
+        <AuthBrand />
+      </div>
 
       <main className="flex min-h-[85vh] items-center justify-center px-5 py-12">
-        <div className="w-full max-w-md">
+        <div className="gt-stagger w-full max-w-md">
           {success ? (
-            <div className="rounded-2xl border border-white/10 bg-[#111318] p-8 text-center">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#B6FF39]/10">
+            <div className="rounded-2xl border border-[#C9A227]/25 bg-white p-8 text-center gt-pop gt-center">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#B8860B]/10">
                 <CheckCircle2
                   size={36}
-                  className="text-[#B6FF39]"
+                  className="text-[#8A6508]"
                 />
               </div>
 
@@ -109,31 +111,31 @@ export default function ResetPassword() {
                 Password reset successful!
               </h1>
 
-              <p className="mt-3 text-sm leading-6 text-gray-400">
+              <p className="mt-3 text-sm leading-6 text-[#6B5F45]">
                 Your new password has been saved securely. You can
                 now log in with your new password.
               </p>
 
               <button
                 onClick={() => navigate("/login", { replace: true })}
-                className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#245BFF] py-3 font-semibold hover:bg-blue-600"
+                className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl gt-gold text-[#2A1E05] py-3 font-semibold"
               >
                 Go to Login <ArrowRight size={18} />
               </button>
             </div>
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-[#111318] p-8 shadow-2xl">
+            <div className="rounded-2xl border border-[#C9A227]/25 bg-white p-8 shadow-2xl shadow-[#8A6508]/10">
               <Link
                 to="/login"
-                className="mb-8 inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white"
+                className="mb-8 inline-flex items-center gap-2 text-sm text-[#6B5F45] hover:text-[#8A6508]"
               >
                 <ArrowLeft size={16} /> Back to Login
               </Link>
 
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#245BFF]/15">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#C9A227]/15">
                 <LockKeyhole
                   size={28}
-                  className="text-[#245BFF]"
+                  className="text-[#8A6508]"
                 />
               </div>
 
@@ -141,17 +143,17 @@ export default function ResetPassword() {
                 Create new password
               </h1>
 
-              <p className="mt-3 text-sm leading-6 text-gray-400">
+              <p className="mt-3 text-sm leading-6 text-[#6B5F45]">
                 Choose a strong password that you haven't used before.
               </p>
 
               {email && (
-                <p className="mt-3 text-sm text-gray-400">
-                  Account: <span className="text-white">{email}</span>
+                <p className="mt-3 text-sm text-[#6B5F45]">
+                  Account: <span className="text-[#241C0C]">{email}</span>
                 </p>
               )}
 
-              <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+              <form onSubmit={handleSubmit} className="gt-stagger mt-8 space-y-5">
                 <div>
                   <label className="mb-2 block text-sm font-medium">
                     New password
@@ -166,13 +168,13 @@ export default function ResetPassword() {
                       autoComplete="new-password"
                       disabled={loading}
                       required
-                      className="w-full rounded-xl border border-white/10 bg-[#08090B] px-4 py-3 pr-12 text-white outline-none focus:border-[#245BFF]"
+                      className="w-full rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] px-4 py-3 pr-12 text-[#241C0C] outline-none focus:border-[#C9A227]"
                     />
 
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-3.5 text-gray-400"
+                      className="absolute right-4 top-3.5 text-[#6B5F45]"
                     >
                       {showPassword ? (
                         <EyeOff size={19} />
@@ -199,13 +201,13 @@ export default function ResetPassword() {
                       autoComplete="new-password"
                       disabled={loading}
                       required
-                      className="w-full rounded-xl border border-white/10 bg-[#08090B] px-4 py-3 pr-12 text-white outline-none focus:border-[#245BFF]"
+                      className="w-full rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] px-4 py-3 pr-12 text-[#241C0C] outline-none focus:border-[#C9A227]"
                     />
 
                     <button
                       type="button"
                       onClick={() => setShowConfirm(!showConfirm)}
-                      className="absolute right-4 top-3.5 text-gray-400"
+                      className="absolute right-4 top-3.5 text-[#6B5F45]"
                     >
                       {showConfirm ? (
                         <EyeOff size={19} />
@@ -216,7 +218,7 @@ export default function ResetPassword() {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-white/[0.03] p-4 text-xs text-gray-400">
+                <div className="rounded-xl bg-[#C9A227]/[0.08] p-4 text-xs text-[#6B5F45]">
                   Your password must contain:
                   <ul className="mt-2 space-y-1">
                     <li>• At least 8 characters</li>
@@ -227,7 +229,7 @@ export default function ResetPassword() {
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-sm text-red-400">
+                  <p role="alert" className="text-sm text-red-700">
                     {error}
                   </p>
                 )}
@@ -235,7 +237,7 @@ export default function ResetPassword() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#245BFF] py-3 font-semibold hover:bg-blue-600 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl gt-gold text-[#2A1E05] py-3 font-semibold disabled:opacity-60"
                 >
                   {loading ? "Updating password..." : "Reset Password"}
                   {!loading && <ArrowRight size={18} />}

@@ -127,7 +127,7 @@ app.use((error, req, res, next) => {
 // SERVER PORT
 // ==========================================
 
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5000;
 
 // ==========================================
 // START SERVER

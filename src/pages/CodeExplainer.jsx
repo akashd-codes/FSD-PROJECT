@@ -22,6 +22,7 @@ import {
   Pause,
   Play,
   Square,
+  LoaderCircle,
 } from "lucide-react";
 import "../styles/gold-theme.css";
 
@@ -38,6 +39,22 @@ const languages = [
 ];
 
 const levels = ["Beginner", "Intermediate", "Advanced"];
+
+const speechLanguages = [
+  { value: "en", label: "English" },
+  { value: "hi", label: "Hindi" },
+  { value: "kn", label: "Kannada" },
+  { value: "ta", label: "Tamil" },
+  { value: "te", label: "Telugu" },
+];
+
+const speechVoices = [
+  { value: "Kore", label: "Kore", style: "Firm" },
+  { value: "Puck", label: "Puck", style: "Upbeat" },
+  { value: "Charon", label: "Charon", style: "Informative" },
+  { value: "Aoede", label: "Aoede", style: "Breezy" },
+  { value: "Zephyr", label: "Zephyr", style: "Bright" },
+];
 
 const exampleCode = `public class Main {
     public static void main(String[] args) {
@@ -91,9 +108,10 @@ export default function CodeExplainer() {
   const [error, setError] = useState("");
   const [activityError, setActivityError] = useState("");
   const [speechStatus, setSpeechStatus] = useState("idle");
+  const [speechPreparing, setSpeechPreparing] = useState(false);
   const [speechError, setSpeechError] = useState("");
-  const [voices, setVoices] = useState([]);
-  const [selectedVoiceURI, setSelectedVoiceURI] = useState("");
+  const [speechLanguage, setSpeechLanguage] = useState("en");
+  const [selectedVoice, setSelectedVoice] = useState("Kore");
   const [speechRate, setSpeechRate] = useState(1);
   const [projects, setProjects] = useState([]);
   const [selectedProjectId, setSelectedProjectId] = useState(
@@ -108,6 +126,14 @@ export default function CodeExplainer() {
   const speechQueueRef = useRef([]);
   const speechIndexRef = useRef(0);
   const speechSessionRef = useRef(0);
+  const audioContextRef = useRef(null);
+  const audioSourceRef = useRef(null);
+  const speechSettingsRef = useRef({
+    selectedVoice: "Kore",
+    speechRate: 1,
+    speechLanguage: "en",
+  });
+  speechSettingsRef.current = { selectedVoice, speechRate, speechLanguage };
 
   useEffect(() => {
     let active = true;
@@ -132,81 +158,127 @@ export default function CodeExplainer() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!("speechSynthesis" in window)) return undefined;
+  function getAudioContext() {
+    const AudioContextConstructor =
+      window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) {
+      throw new Error("Audio playback is not supported by this browser.");
+    }
 
-    const updateVoices = () => {
-      setVoices(window.speechSynthesis.getVoices());
-    };
+    if (!audioContextRef.current) {
+      audioContextRef.current = new AudioContextConstructor();
+    }
 
-    updateVoices();
-    window.speechSynthesis.addEventListener("voiceschanged", updateVoices);
+    return audioContextRef.current;
+  }
 
-    return () => {
-      window.speechSynthesis.removeEventListener(
-        "voiceschanged",
-        updateVoices
-      );
-    };
-  }, []);
+  function stopCurrentAudio() {
+    const source = audioSourceRef.current;
+    if (!source) return;
+
+    source.onended = null;
+    source.stop();
+    source.disconnect();
+    audioSourceRef.current = null;
+  }
 
   useEffect(
     () => () => {
       speechSessionRef.current += 1;
-      window.speechSynthesis?.cancel();
+      const source = audioSourceRef.current;
+      if (source) {
+        source.onended = null;
+        source.stop();
+        source.disconnect();
+        audioSourceRef.current = null;
+      }
+      audioContextRef.current?.close().catch((audioError) => {
+        console.error("Could not close speech audio context:", audioError);
+      });
     },
     []
   );
 
   function stopSpeech() {
     speechSessionRef.current += 1;
-    window.speechSynthesis?.cancel();
+    stopCurrentAudio();
     speechQueueRef.current = [];
     speechIndexRef.current = 0;
     setSpeechStatus("idle");
+    setSpeechPreparing(false);
     setSpeechError("");
   }
 
-  function speakNextChunk(session) {
+  async function speakNextChunk(session) {
     if (session !== speechSessionRef.current) return;
 
     const text = speechQueueRef.current[speechIndexRef.current];
     if (!text) {
       setSpeechStatus("idle");
+      setSpeechPreparing(false);
       return;
     }
 
     speechIndexRef.current += 1;
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = speechRate;
-    utterance.voice =
-      voices.find((voice) => voice.voiceURI === selectedVoiceURI) || null;
+    setSpeechPreparing(true);
 
-    utterance.onend = () => speakNextChunk(session);
-    utterance.onerror = (event) => {
+    try {
+      const audioContext = getAudioContext();
+      await audioContext.resume();
+
+      const settings = speechSettingsRef.current;
+      const data = await apiRequest("/api/ai/speech", {
+        method: "POST",
+        body: JSON.stringify({
+          text,
+          language: settings.speechLanguage,
+          voice: settings.selectedVoice,
+        }),
+      });
+
+      if (session !== speechSessionRef.current) return;
+      if (!data.success || !data.audio) {
+        throw new Error(data.message || "Speech audio was not returned.");
+      }
+
+      const audioBytes = Uint8Array.from(atob(data.audio), (character) =>
+        character.charCodeAt(0)
+      );
+      const audioBuffer = await audioContext.decodeAudioData(audioBytes.buffer);
       if (session !== speechSessionRef.current) return;
 
-      setSpeechStatus("idle");
-      setSpeechError(
-        event.error === "canceled" || event.error === "interrupted"
-          ? ""
-          : "Voice playback stopped because the browser could not speak this explanation."
-      );
-    };
+      const source = audioContext.createBufferSource();
+      source.buffer = audioBuffer;
+      source.playbackRate.value = speechSettingsRef.current.speechRate;
+      source.connect(audioContext.destination);
+      audioSourceRef.current = source;
+      setSpeechPreparing(false);
 
-    window.speechSynthesis.speak(utterance);
+      source.onended = () => {
+        if (audioSourceRef.current === source) {
+          audioSourceRef.current = null;
+          source.disconnect();
+        }
+        if (session === speechSessionRef.current) {
+          speakNextChunk(session);
+        }
+      };
+
+      source.start();
+    } catch (requestError) {
+      if (session !== speechSessionRef.current) return;
+
+      console.error("Speech audio generation failed:", requestError);
+      setSpeechStatus("idle");
+      setSpeechPreparing(false);
+      setSpeechError(
+        requestError.message || "Unable to generate speech audio."
+      );
+    }
   }
 
   function handleSpeak() {
     if (!result) return;
-
-    if (
-      !("speechSynthesis" in window) ||
-      typeof SpeechSynthesisUtterance === "undefined"
-    ) {
-      setSpeechError("Voice playback is not supported by this browser.");
-      return;
-    }
 
     stopSpeech();
     speechQueueRef.current = [
@@ -224,13 +296,81 @@ export default function CodeExplainer() {
     speakNextChunk(session);
   }
 
+  function restartCurrentSpeech() {
+    if (speechStatus === "idle" || speechQueueRef.current.length === 0) return;
+
+    const wasPaused = speechStatus === "paused";
+    const currentChunkIndex = Math.max(0, speechIndexRef.current - 1);
+    speechSessionRef.current += 1;
+    const session = speechSessionRef.current;
+
+    stopCurrentAudio();
+    speechIndexRef.current = currentChunkIndex;
+
+    if (wasPaused) {
+      setSpeechStatus("paused");
+      setSpeechPreparing(false);
+      return;
+    }
+
+    setSpeechStatus("speaking");
+    speakNextChunk(session);
+  }
+
+  function handleVoiceChange(event) {
+    const nextVoice = event.target.value;
+    speechSettingsRef.current = {
+      ...speechSettingsRef.current,
+      selectedVoice: nextVoice,
+    };
+    setSelectedVoice(nextVoice);
+    setSpeechError("");
+    restartCurrentSpeech();
+  }
+
+  function handleSpeechLanguageChange(event) {
+    const nextLanguage = event.target.value;
+    speechSettingsRef.current = {
+      ...speechSettingsRef.current,
+      speechLanguage: nextLanguage,
+    };
+    setSpeechLanguage(nextLanguage);
+    setSpeechError("");
+    restartCurrentSpeech();
+  }
+
+  function handleSpeechRateChange(event) {
+    const nextSpeechRate = Number(event.target.value);
+    speechSettingsRef.current = {
+      ...speechSettingsRef.current,
+      speechRate: nextSpeechRate,
+    };
+    setSpeechRate(nextSpeechRate);
+    if (audioSourceRef.current) {
+      audioSourceRef.current.playbackRate.value = nextSpeechRate;
+    }
+  }
+
   function handlePauseResume() {
     if (speechStatus === "speaking") {
-      window.speechSynthesis.pause();
-      setSpeechStatus("paused");
+      audioContextRef.current?.suspend()
+        .then(() => setSpeechStatus("paused"))
+        .catch((audioError) => {
+          console.error("Could not pause speech audio:", audioError);
+          setSpeechError("Unable to pause the speech audio.");
+        });
     } else if (speechStatus === "paused") {
-      window.speechSynthesis.resume();
+      const session = speechSessionRef.current;
       setSpeechStatus("speaking");
+
+      if (audioSourceRef.current) {
+        audioContextRef.current?.resume().catch((audioError) => {
+          console.error("Could not resume speech audio:", audioError);
+          setSpeechError("Unable to resume the speech audio.");
+        });
+      } else {
+        speakNextChunk(session);
+      }
     }
   }
 
@@ -743,6 +883,7 @@ export default function CodeExplainer() {
                 <>
                   <button
                     onClick={handlePauseResume}
+                    disabled={speechPreparing}
                     className="flex items-center gap-1.5 rounded-lg border border-[#B8860B]/20 px-3 py-2 text-xs text-[#8A6508] hover:bg-[#B8860B]/10"
                   >
                     {speechStatus === "speaking" ? (
@@ -763,7 +904,12 @@ export default function CodeExplainer() {
                     className="text-xs text-[#7A6C4C]"
                     aria-live="polite"
                   >
-                    {speechStatus === "speaking"
+                    {speechPreparing ? (
+                      <span className="flex items-center gap-1.5">
+                        <LoaderCircle size={13} className="animate-spin" />
+                        Generating speech...
+                      </span>
+                    ) : speechStatus === "speaking"
                       ? "Speaking explanation..."
                       : "Speech paused"}
                   </span>
@@ -798,16 +944,31 @@ export default function CodeExplainer() {
           {result && (
             <div className="flex flex-wrap items-end gap-4 border-b border-[#C9A227]/25 px-5 py-4">
               <label className="grid gap-2 text-xs text-[#6B5F45]">
+                Language
+                <select
+                  value={speechLanguage}
+                  onChange={handleSpeechLanguageChange}
+                  disabled={speechPreparing}
+                  className="min-w-36 rounded-lg border border-[#C9A227]/25 bg-[#FFFDF8] px-3 py-2 text-sm text-[#241C0C] outline-none focus:border-[#C9A227]"
+                >
+                  {speechLanguages.map((language) => (
+                    <option key={language.value} value={language.value}>
+                      {language.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="grid gap-2 text-xs text-[#6B5F45]">
                 Voice
                 <select
-                  value={selectedVoiceURI}
-                  onChange={(event) => setSelectedVoiceURI(event.target.value)}
+                  value={selectedVoice}
+                  onChange={handleVoiceChange}
+                  disabled={speechPreparing}
                   className="min-w-52 rounded-lg border border-[#C9A227]/25 bg-[#FFFDF8] px-3 py-2 text-sm text-[#241C0C] outline-none focus:border-[#C9A227]"
                 >
-                  <option value="">Browser default voice</option>
-                  {voices.map((voice) => (
-                    <option key={voice.voiceURI} value={voice.voiceURI}>
-                      {voice.name} ({voice.lang})
+                  {speechVoices.map((voice) => (
+                    <option key={voice.value} value={voice.value}>
+                      {voice.label} ({voice.style})
                     </option>
                   ))}
                 </select>
@@ -820,12 +981,14 @@ export default function CodeExplainer() {
                   max="1.5"
                   step="0.05"
                   value={speechRate}
-                  onChange={(event) =>
-                    setSpeechRate(Number(event.target.value))
-                  }
+                  onChange={handleSpeechRateChange}
                   className="accent-[#B8860B]"
                 />
               </label>
+              <p className="max-w-64 text-xs leading-relaxed text-[#7A6C4C]">
+                Speech is generated with Gemini audio, so it works without
+                device-installed voices.
+              </p>
             </div>
           )}
 

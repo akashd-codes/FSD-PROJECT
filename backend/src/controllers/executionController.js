@@ -2,7 +2,7 @@
 const { spawn } = require("node:child_process");
 const { randomUUID } = require("node:crypto");
 
-const DOCKER_PATH = "/Users/apple/.docker/bin/docker";
+const DOCKER_PATH = process.env.DOCKER_PATH || "docker";
 
 const MAX_CODE_SIZE = 50 * 1024;
 const MAX_OUTPUT_SIZE = 64 * 1024;

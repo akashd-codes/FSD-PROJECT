@@ -1,0 +1,47 @@
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #workflow-print-area,
+  #workflow-print-area * {
+    visibility: visible !important;
+  }
+
+  #workflow-print-area {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: #fff !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #workflow-print-area article {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  #workflow-print-area .workflow-no-print {
+    display: none !important;
+  }
+
+  #workflow-print-area .workflow-print-brand {
+    display: block !important;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #c9a227;
+    padding: 0 0 12px;
+  }
+
+  .gt-page::before {
+    display: none !important;
+  }
+}
