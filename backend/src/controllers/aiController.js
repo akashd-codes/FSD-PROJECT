@@ -1129,35 +1129,31 @@ Finding types must be one of:
 "warning", "danger", "info", "success".
 
 Scoring guidance:
-- 90 to 100: Strong code with few minor concerns.
-- 75 to 89: Good code with some improvements needed.
-- 50 to 74: Several quality or reliability issues.
-- 0 to 49: Significant issues requiring attention.
-
-Return ONLY one valid JSON object:
-
-{
-  "score": 85,
-  "summary": "Overall code review summary.",
-  "findings": [
-    {
-      "type": "warning",
-      "title": "Finding title",
-      "description": "Explain the issue and why it matters."
-    }
-  ],
-  "suggestions": [
-    "Actionable improvement suggestion."
-  ]
-}
-
-Requirements:
+- Assess the submitted code itself; do not start from or default to a
+  particular score. Scores should vary when code quality varies.
+- Evaluate correctness and edge cases (30%), security (20%), reliability
+  (20%), performance (15%), and readability/maintainability (15%).
+- Score each applicable area based only on evidence in the submitted code.
+  Do not penalize a snippet for context or requirements that were not supplied.
+- 95 to 100: Excellent within the visible scope, with no or only trivial issues.
+- 85 to 94: Strong, with a few minor improvements.
+- 70 to 84: Generally sound, but with meaningful issues or omissions.
+- 50 to 69: Multiple substantial correctness, safety, or maintainability concerns.
+- 0 to 49: Severe or pervasive issues that make the code unreliable or unsafe.
+- Choose a score within the appropriate range based on the number and severity
+  of supported findings; do not use a range's lower or upper bound by default.
 - Score must be an integer from 0 to 100.
 - Findings must be specific to the submitted code.
 - Use an empty findings array if no significant issues exist.
 - Provide 2 to 6 useful suggestions where applicable.
-- Return valid JSON with correctly escaped characters.
-- Do not include Markdown fences or extra text outside JSON.
+
+Return ONLY one valid JSON object with these keys and types:
+- "score": integer from 0 to 100
+- "summary": string
+- "findings": array of objects with "type", "title", and "description" strings
+- "suggestions": array of strings
+Return valid JSON with correctly escaped characters. Do not include Markdown
+fences or extra text outside JSON.
 `;
 
     const fullPrompt = `

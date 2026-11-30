@@ -56,6 +56,61 @@
   .gt-page *, .gt-page::before, .gt-page *::before, .gt-page *::after { animation:none !important; transition:none !important; }
 }
 
+/* Application theme */
+html[data-theme="dark"] body {
+  background: #12110e;
+  color: #f5f0df;
+}
+
+html[data-theme="dark"] .gt-page,
+html[data-theme="dark"] .dg-root {
+  background-color: #12110e !important;
+  background-image: radial-gradient(900px 500px at 0% 0%,rgba(212,175,55,.09),transparent 70%),radial-gradient(800px 500px at 100% 20%,rgba(184,134,11,.08),transparent 70%) !important;
+  color: #f5f0df !important;
+}
+
+html[data-theme="dark"] .gt-page [class*="text-[#241C0C]"],
+html[data-theme="dark"] .gt-page [class*="text-[#3A2F17]"],
+html[data-theme="dark"] .dg-root [class*="text-[#241C0C]"],
+html[data-theme="dark"] .dg-root [class*="text-[#3A2F17]"] {
+  color: #f5f0df !important;
+}
+
+html[data-theme="dark"] .gt-page [class*="text-[#4A3F28]"],
+html[data-theme="dark"] .gt-page [class*="text-[#6B5F45]"],
+html[data-theme="dark"] .gt-page [class*="text-[#7A6C4C]"],
+html[data-theme="dark"] .gt-page [class*="text-[#8C7D5A]"],
+html[data-theme="dark"] .dg-root [class*="text-[#4A3F28]"],
+html[data-theme="dark"] .dg-root [class*="text-[#6B5F45]"],
+html[data-theme="dark"] .dg-root [class*="text-[#7A6C4C]"],
+html[data-theme="dark"] .dg-root [class*="text-[#8C7D5A]"] {
+  color: #cbbf9f !important;
+}
+
+html[data-theme="dark"] .gt-page [class*="bg-white"],
+html[data-theme="dark"] .gt-page [class*="bg-[#FFFDF8]"],
+html[data-theme="dark"] .gt-page [class*="bg-[#FBF6EA]"],
+html[data-theme="dark"] .dg-root [class*="bg-white"],
+html[data-theme="dark"] .dg-root [class*="bg-[#FFFDF8]"],
+html[data-theme="dark"] .dg-root [class*="bg-[#FBF6EA]"] {
+  background-color: #1d1b16 !important;
+}
+
+html[data-theme="dark"] .gt-page header,
+html[data-theme="dark"] .dg-root header,
+html[data-theme="dark"] .dg-root aside,
+html[data-theme="dark"] .gt-page aside {
+  background-color: rgba(24,22,17,.96) !important;
+}
+
+html[data-theme="dark"] .gt-page input,
+html[data-theme="dark"] .gt-page textarea,
+html[data-theme="dark"] .gt-page select,
+html[data-theme="dark"] .dg-root input {
+  background-color: #181711 !important;
+  color: #f5f0df !important;
+}
+
 /* Extra */
 
 /* CodePilot shared white + gold theme and animations */

@@ -15,13 +15,14 @@ import {
   Monitor,
 } from "lucide-react";
 import "../styles/gold-theme.css";
+import { applyTheme, getStoredTheme, saveTheme } from "../utils/theme";
 
 function Settings() {
   const [activeTab, setActiveTab] = useState("Profile");
   const [name, setName] = useState("Developer");
   const [email, setEmail] = useState("developer@example.com");
   const [bio, setBio] = useState("Passionate software developer.");
-  const [theme, setTheme] = useState("Dark");
+  const [theme, setTheme] = useState(getStoredTheme);
   const [notifications, setNotifications] = useState({
     email: true,
     product: false,
@@ -39,6 +40,7 @@ function Settings() {
   ];
 
   const saveSettings = () => {
+    saveTheme(theme);
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
@@ -186,7 +188,10 @@ function Settings() {
                     {["Dark", "Light"].map((item) => (
                       <button
                         key={item}
-                        onClick={() => setTheme(item)}
+                        onClick={() => {
+                          setTheme(item);
+                          applyTheme(item);
+                        }}
                         className={`rounded-xl border p-4 text-left transition ${
                           theme === item
                             ? "border-[#C9A227] bg-[#C9A227]/10"
@@ -204,9 +209,8 @@ function Settings() {
                     ))}
                   </div>
 
-                  <p className="mt-4 text-xs text-[#7A6C4C]">
-                    Theme selection is currently a preview preference. The
-                    application theme will be connected later.
+                  <p className="mt-4 text-xs text-[#7A7A7A]">
+                    Save Changes to keep this theme for future visits.
                   </p>
                 </div>
               </div>

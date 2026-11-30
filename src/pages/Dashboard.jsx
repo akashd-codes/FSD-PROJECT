@@ -41,6 +41,7 @@ import {
   Clock,
   RefreshCw,
   GitBranch,
+  ChevronDown,
 } from "lucide-react";
 
 // ==========================================
@@ -636,6 +637,8 @@ function CommandHeader({
   search,
   setSearch,
   notificationOpen,
+  profileOpen,
+  profileDropdownRef,
   unreadCount,
   notifications,
   notificationLoading,
@@ -650,6 +653,10 @@ function CommandHeader({
   profile,
   profileLoading,
   avatarInitial,
+  onProfileToggle,
+  onViewNotifications,
+  onViewSettings,
+  onLogout,
 }) {
   return (
     <header className="sticky top-0 z-30 flex h-18 items-center justify-between border-b border-[#C9A227]/25 bg-[#FFFDF8]/85 px-4 backdrop-blur-xl md:px-8">
@@ -746,16 +753,100 @@ function CommandHeader({
           />
         </div>
 
-        {/* USER PROFILE AVATAR */}
-        <div
-          title={
-            profileLoading
-              ? "Loading profile..."
-              : profile?.email || "Developer"
-          }
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#C9A227]/40 bg-[#C9A227]/15 text-xs font-bold text-[#241C0C] shadow-[0_0_12px_rgba(184,134,11,0.25)]"
-        >
-          {profileLoading ? "…" : avatarInitial}
+        {/* USER PROFILE */}
+        <div ref={profileDropdownRef} className="relative">
+          <button
+            type="button"
+            aria-label="Open profile menu"
+            aria-expanded={profileOpen}
+            onClick={onProfileToggle}
+            className={`flex h-9 items-center gap-1.5 rounded-xl border px-1.5 pr-2 text-xs font-bold transition duration-150 ${
+              profileOpen
+                ? "border-[#C9A227] bg-[#C9A227]/15 text-[#241C0C]"
+                : "border-[#C9A227]/40 bg-[#C9A227]/15 text-[#241C0C] hover:border-[#C9A227]"
+            }`}
+          >
+            <span className="flex h-6.5 w-6.5 items-center justify-center rounded-lg bg-[#C9A227]/20 shadow-[0_0_12px_rgba(184,134,11,0.25)]">
+              {profileLoading ? "…" : avatarInitial}
+            </span>
+            <ChevronDown
+              size={12}
+              className={`hidden text-[#7A6C4C] transition-transform sm:block ${
+                profileOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {profileOpen && (
+            <div className="dg-pop absolute right-0 top-13 z-50 w-[min(300px,calc(100vw-32px))] overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-white shadow-2xl shadow-[#8A6508]/20">
+              <div className="border-b border-[#C9A227]/25 bg-[#FBF6EA] px-4 py-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C9A227]/40 bg-[#C9A227]/20 text-base font-bold text-[#241C0C]">
+                    {profileLoading ? "…" : avatarInitial}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-[#241C0C]">
+                      {profileLoading
+                        ? "Loading profile..."
+                        : profile?.fullName?.trim() || "Developer"}
+                    </p>
+                    <p className="mt-1 truncate text-[11px] text-[#6B5F45]">
+                      {profileLoading
+                        ? "Please wait"
+                        : profile?.email || "Email unavailable"}
+                    </p>
+                  </div>
+                </div>
+
+                {profile?.isVerified !== undefined && (
+                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#C9A227]/25 bg-white px-2 py-1 text-[10px] font-medium text-[#7A6C4C]">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        profile.isVerified ? "bg-green-500" : "bg-amber-500"
+                      }`}
+                    />
+                    {profile.isVerified ? "Verified account" : "Verification pending"}
+                  </div>
+                )}
+              </div>
+
+              <div className="p-2">
+                <button
+                  type="button"
+                  onClick={onViewNotifications}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-[#4A3F28] transition hover:bg-[#C9A227]/10 hover:text-[#8A6508]"
+                >
+                  <Bell size={15} />
+                  Notifications
+                  {unreadCount > 0 && (
+                    <span className="ml-auto rounded-full bg-[#C9A227]/20 px-2 py-0.5 text-[10px] font-bold text-[#8A6508]">
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onViewSettings}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-[#4A3F28] transition hover:bg-[#C9A227]/10 hover:text-[#8A6508]"
+                >
+                  <Settings size={15} />
+                  Profile settings
+                </button>
+              </div>
+
+              <div className="border-t border-[#C9A227]/25 p-2">
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-[#6B5F45] transition hover:bg-red-500/10 hover:text-red-700"
+                >
+                  <LogOut size={15} />
+                  Sign out
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </header>
@@ -1477,6 +1568,7 @@ export default function Dashboard() {
   const [unreadCount, setUnreadCount] = useState(0);
 
   const [notificationOpen, setNotificationOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [notificationLoading, setNotificationLoading] = useState(true);
   const [notificationError, setNotificationError] = useState("");
 
@@ -1484,6 +1576,7 @@ export default function Dashboard() {
     useState(false);
 
   const notificationDropdownRef = useRef(null);
+  const profileDropdownRef = useRef(null);
 
   // Baseline tracking ref so existing notifications don't trigger alerts on first load
   const knownNotificationIds = useRef(null);
@@ -1741,11 +1834,19 @@ export default function Dashboard() {
       ) {
         setNotificationOpen(false);
       }
+
+      if (
+        profileDropdownRef.current &&
+        !profileDropdownRef.current.contains(event.target)
+      ) {
+        setProfileOpen(false);
+      }
     };
 
     const handleEscapeKey = (event) => {
       if (event.key === "Escape") {
         setNotificationOpen(false);
+        setProfileOpen(false);
       }
     };
 
@@ -1770,11 +1871,17 @@ export default function Dashboard() {
     }
 
     const willOpen = !notificationOpen;
+    setProfileOpen(false);
     setNotificationOpen(willOpen);
 
     if (willOpen) {
       loadNotifications(true);
     }
+  };
+
+  const handleProfileToggle = () => {
+    setNotificationOpen(false);
+    setProfileOpen((previous) => !previous);
   };
 
   // ==========================================
@@ -1913,6 +2020,8 @@ export default function Dashboard() {
           search={search}
           setSearch={setSearch}
           notificationOpen={notificationOpen}
+          profileOpen={profileOpen}
+          profileDropdownRef={profileDropdownRef}
           unreadCount={unreadCount}
           notifications={notifications}
           notificationLoading={notificationLoading}
@@ -1930,6 +2039,16 @@ export default function Dashboard() {
           profile={profile}
           profileLoading={profileLoading}
           avatarInitial={avatarInitial}
+          onProfileToggle={handleProfileToggle}
+          onViewNotifications={() => {
+            setProfileOpen(false);
+            navigate("/notifications");
+          }}
+          onViewSettings={() => {
+            setProfileOpen(false);
+            navigate("/settings");
+          }}
+          onLogout={handleLogout}
         />
 
         {/* MAIN COMMAND CENTER BODY */}
