@@ -28,29 +28,29 @@ import { apiRequest } from "../utils/api";
 
 const STORAGE_KEY = "codepilot_workspace";
 
-// Custom white + gold theme for the Monaco editor.
-const defineGoldTheme = (monaco) => {
-  monaco.editor.defineTheme("codepilot-gold", {
+// Custom ivory + black + lime theme for the Monaco editor.
+const defineLimeTheme = (monaco) => {
+  monaco.editor.defineTheme("codepilot-lime", {
     base: "vs",
     inherit: true,
     rules: [
-      { token: "keyword", foreground: "8A6508", fontStyle: "bold" },
-      { token: "string", foreground: "2F7D5B" },
-      { token: "number", foreground: "B45309" },
-      { token: "comment", foreground: "8C7D5A", fontStyle: "italic" },
+      { token: "keyword", foreground: "08090B", fontStyle: "bold" },
+      { token: "string", foreground: "4D6B00" },
+      { token: "number", foreground: "9A3412" },
+      { token: "comment", foreground: "7A7B7C", fontStyle: "italic" },
     ],
     colors: {
-      "editor.background": "#FFFFFF",
-      "editor.foreground": "#241C0C",
-      "editor.lineHighlightBackground": "#FFF8E1",
+      "editor.background": "#FAF8F3",
+      "editor.foreground": "#08090B",
+      "editor.lineHighlightBackground": "#F2EFE7",
       "editor.lineHighlightBorder": "#00000000",
-      "editor.selectionBackground": "#F3D67588",
-      "editorCursor.foreground": "#B8860B",
-      "editorLineNumber.foreground": "#BCAA78",
-      "editorLineNumber.activeForeground": "#8A6508",
-      "editorIndentGuide.background1": "#F1E8CC",
-      "scrollbarSlider.background": "#C9A22744",
-      "scrollbarSlider.hoverBackground": "#C9A22777",
+      "editor.selectionBackground": "#CDF22B88",
+      "editorCursor.foreground": "#08090B",
+      "editorLineNumber.foreground": "#08090B66",
+      "editorLineNumber.activeForeground": "#08090B",
+      "editorIndentGuide.background1": "#E6E2D6",
+      "scrollbarSlider.background": "#08090B22",
+      "scrollbarSlider.hoverBackground": "#08090B44",
     },
   });
 };
@@ -793,8 +793,8 @@ function CodeWorkspace() {
               <div
                 className={`cw-row group flex items-center gap-1 rounded-md pr-1 py-1.5 text-xs cursor-pointer ${
                   selectedFolderPath === folder.path
-                    ? "bg-[#F3D675]/30 text-[#6B4E05] font-semibold"
-                    : "text-[#6B5F45] hover:bg-[#C9A227]/10 hover:text-[#8A6508]"
+                    ? "bg-[#CDF22B]/40 text-[#08090B] font-semibold"
+                    : "text-[#08090B]/70 hover:bg-[#08090B]/5 hover:text-[#08090B]"
                 }`}
                 style={{
                   paddingLeft: `${10 + depth * 14}px`,
@@ -813,12 +813,12 @@ function CodeWorkspace() {
                 {isExpanded ? (
                   <FolderOpen
                     size={15}
-                    className="text-[#A87B0A] shrink-0"
+                    className="text-[#08090B] shrink-0"
                   />
                 ) : (
                   <Folder
                     size={15}
-                    className="text-[#A87B0A] shrink-0"
+                    className="text-[#08090B] shrink-0"
                   />
                 )}
 
@@ -833,7 +833,7 @@ function CodeWorkspace() {
                       event.stopPropagation();
                       startCreate("file", folder.path);
                     }}
-                    className="p-1 hover:text-[#8A6508]"
+                    className="p-1 hover:text-[#08090B]"
                   >
                     <FilePlus size={13} />
                   </button>
@@ -844,7 +844,7 @@ function CodeWorkspace() {
                       event.stopPropagation();
                       startCreate("folder", folder.path);
                     }}
-                    className="p-1 hover:text-[#8A6508]"
+                    className="p-1 hover:text-[#08090B]"
                   >
                     <FolderPlus size={13} />
                   </button>
@@ -855,7 +855,7 @@ function CodeWorkspace() {
                       event.stopPropagation();
                       renameFolder(folder);
                     }}
-                    className="p-1 hover:text-[#8A6508]"
+                    className="p-1 hover:text-[#08090B]"
                   >
                     <Pencil size={12} />
                   </button>
@@ -902,8 +902,8 @@ function CodeWorkspace() {
             key={file.id}
             className={`cw-row group flex items-center justify-between rounded-md py-1.5 pr-1 cursor-pointer ${
               activeFileId === file.id
-                ? "bg-[#F3D675]/30 text-[#6B4E05] font-semibold"
-                : "text-[#6B5F45] hover:bg-[#C9A227]/10 hover:text-[#8A6508]"
+                ? "bg-[#CDF22B]/40 text-[#08090B] font-semibold"
+                : "text-[#08090B]/70 hover:bg-[#08090B]/5 hover:text-[#08090B]"
             }`}
             style={{
               paddingLeft: `${29 + depth * 14}px`,
@@ -924,7 +924,7 @@ function CodeWorkspace() {
                   event.stopPropagation();
                   renameFile(file);
                 }}
-                className="p-1 text-[#7A6C4C] hover:text-[#8A6508]"
+                className="p-1 text-[#08090B]/60 hover:text-[#08090B]"
               >
                 <Pencil size={12} />
               </button>
@@ -935,7 +935,7 @@ function CodeWorkspace() {
                   event.stopPropagation();
                   deleteFile(file);
                 }}
-                className="p-1 text-[#7A6C4C] hover:text-red-700"
+                className="p-1 text-[#08090B]/60 hover:text-red-700"
               >
                 <Trash2 size={13} />
               </button>
@@ -969,16 +969,16 @@ function CodeWorkspace() {
   );
 
   return (
-    <div className="cw-root h-screen w-full overflow-hidden bg-[#FFFDF8] text-[#241C0C] flex flex-col">
+    <div className="cw-root h-screen w-full overflow-hidden bg-[#FAF8F3] text-[#08090B] flex flex-col">
       <ThemeStyles />
       <div className="cw-topline" />
 
       {/* HEADER */}
-      <header className="h-16 shrink-0 border-b border-[#C9A227]/25 flex items-center justify-between px-5 bg-[#FFFAEC]">
+      <header className="h-16 shrink-0 border-b border-[#08090B]/15 flex items-center justify-between px-5 bg-[#F2EFE7]">
         <div className="flex items-center gap-4">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="text-[#6B5F45] hover:text-[#8A6508]"
+            className="text-[#08090B]/70 hover:text-[#08090B]"
             title="Toggle explorer"
           >
             <PanelLeftClose size={20} />
@@ -987,25 +987,25 @@ function CodeWorkspace() {
           <BackToDashboard compact />
 
           <div className="flex items-center gap-2">
-            <div className="cw-gold cw-float w-9 h-9 rounded-xl flex items-center justify-center text-[#2A1E05] shadow-lg shadow-[#8A6508]/25">
+            <div className="cw-ink cw-float w-9 h-9 rounded-xl flex items-center justify-center text-[#CDF22B] shadow-lg shadow-[#08090B]/25">
               <Code2 size={21} />
             </div>
 
             <div>
-              <h1 className="cw-gold-text font-bold text-lg tracking-wide">
+              <h1 className="cw-ink-text font-extrabold text-lg tracking-tight">
                 CodePilot
               </h1>
-              <p className="text-[10px] text-[#7A6C4C]">
+              <p className="text-[10px] text-[#08090B]/60">
                 CODE WORKSPACE
               </p>
             </div>
           </div>
 
-          <div className="hidden md:block h-7 w-px bg-[#C9A227]/30 mx-2" />
+          <div className="hidden md:block h-7 w-px bg-[#08090B]/15 mx-2" />
 
           <div className="hidden md:block">
-            <p className="text-sm font-medium">My Workspace</p>
-            <p className="text-xs text-[#7A6C4C]">
+            <p className="text-sm font-semibold">My Workspace</p>
+            <p className="text-xs text-[#08090B]/60">
               Untitled Project
             </p>
           </div>
@@ -1016,7 +1016,7 @@ function CodeWorkspace() {
             onClick={explainSelectedCode}
             disabled={!hasSelection || !explainableLanguages[activeFile?.language]}
             title="Explain selected code"
-            className="flex items-center gap-2 rounded-lg border border-[#C9A227]/25 px-3 py-2 text-sm text-[#4A3F28] hover:bg-[#C9A227]/10 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-2 rounded-lg border border-[#08090B]/15 px-3 py-2 text-sm text-[#08090B]/80 hover:bg-[#08090B]/5 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <BookOpen size={16} />
             <span className="hidden md:inline">Explain selection</span>
@@ -1024,7 +1024,7 @@ function CodeWorkspace() {
 
           <button
             onClick={saveWorkspace}
-            className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg border border-[#C9A227]/25 text-sm text-[#4A3F28] hover:bg-[#C9A227]/10"
+            className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg border border-[#08090B]/15 text-sm text-[#08090B]/80 hover:bg-[#08090B]/5"
           >
             <Save size={16} />
             Save
@@ -1033,7 +1033,7 @@ function CodeWorkspace() {
           <button
             onClick={runCode}
             disabled={isRunning || !activeFile}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg cw-gold cw-shine text-[#2A1E05] shadow-md shadow-[#8A6508]/25 transition hover:-translate-y-0.5 hover:shadow-lg disabled:translate-y-0 disabled:opacity-60 text-sm font-semibold"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg cw-lime cw-shine text-[#08090B] shadow-md shadow-[#08090B]/20 transition hover:-translate-y-0.5 hover:shadow-lg disabled:translate-y-0 disabled:opacity-60 text-sm font-bold"
           >
             {isRunning ? (
               <Loader2 size={16} className="animate-spin" />
@@ -1045,7 +1045,7 @@ function CodeWorkspace() {
           </button>
 
           <button
-            className="p-2 text-[#6B5F45] hover:text-[#8A6508]"
+            className="p-2 text-[#08090B]/70 hover:text-[#08090B]"
             title="Settings"
           >
             <Settings size={19} />
@@ -1057,9 +1057,9 @@ function CodeWorkspace() {
       <div className="flex flex-1 min-h-0">
         {/* EXPLORER */}
         {sidebarOpen && (
-          <aside className="cw-slide-left w-64 shrink-0 border-r border-[#C9A227]/25 bg-[#FFFAEC] flex flex-col">
-            <div className="h-12 px-4 flex items-center justify-between border-b border-[#C9A227]/25">
-              <span className="text-xs font-semibold text-[#6B5F45] tracking-wider">
+          <aside className="cw-slide-left w-64 shrink-0 border-r border-[#08090B]/15 bg-[#F2EFE7] flex flex-col">
+            <div className="h-12 px-4 flex items-center justify-between border-b border-[#08090B]/15">
+              <span className="text-xs font-semibold text-[#08090B]/70 tracking-wider">
                 EXPLORER
               </span>
 
@@ -1068,7 +1068,7 @@ function CodeWorkspace() {
                   onClick={() =>
                     startCreate("file", selectedFolderPath)
                   }
-                  className="text-[#6B5F45] hover:text-[#8A6508]"
+                  className="text-[#08090B]/70 hover:text-[#08090B]"
                   title="New file"
                 >
                   <FilePlus size={17} />
@@ -1078,7 +1078,7 @@ function CodeWorkspace() {
                   onClick={() =>
                     startCreate("folder", selectedFolderPath)
                   }
-                  className="text-[#6B5F45] hover:text-[#8A6508]"
+                  className="text-[#08090B]/70 hover:text-[#08090B]"
                   title="New folder"
                 >
                   <FolderPlus size={17} />
@@ -1102,22 +1102,22 @@ function CodeWorkspace() {
               {files.length === 0 &&
                 folders.length === 0 &&
                 !newItem && (
-                  <p className="px-3 py-4 text-xs text-[#8C7D5A]">
+                  <p className="px-3 py-4 text-xs text-[#08090B]/50">
                     This workspace is empty. Create a file or folder to get started.
                   </p>
                 )}
             </div>
 
-            <div className="mt-auto p-4 border-t border-[#C9A227]/25">
-              <div className="flex items-center gap-2 text-xs text-[#7A6C4C]">
+            <div className="mt-auto p-4 border-t border-[#08090B]/15">
+              <div className="flex items-center gap-2 text-xs text-[#08090B]/60">
                 <Sparkles
                   size={14}
-                  className="cw-twinkle text-[#A87B0A]"
+                  className="cw-twinkle text-[#08090B]"
                 />
                 AI Workspace
               </div>
 
-              <p className="text-[10px] text-[#8C7D5A] mt-2">
+              <p className="text-[10px] text-[#08090B]/50 mt-2">
                 Your coding environment
               </p>
             </div>
@@ -1127,7 +1127,7 @@ function CodeWorkspace() {
         {/* EDITOR AREA */}
         <main className="flex-1 min-w-0 flex flex-col">
           {/* FILE TABS */}
-          <div className="h-11 shrink-0 bg-[#FFFAEC] border-b border-[#C9A227]/25 flex items-center overflow-x-auto">
+          <div className="h-11 shrink-0 bg-[#F2EFE7] border-b border-[#08090B]/15 flex items-center overflow-x-auto">
             {allFilesSorted.map((file) => {
               const fullPath = normalizePath(
                 file.path
@@ -1140,10 +1140,10 @@ function CodeWorkspace() {
                   key={file.id}
                   onClick={() => openFile(file)}
                   title={fullPath}
-                  className={`cw-tab h-full px-4 flex items-center gap-2 text-xs border-r border-[#C9A227]/25 whitespace-nowrap ${
+                  className={`cw-tab h-full px-4 flex items-center gap-2 text-xs border-r border-[#08090B]/15 whitespace-nowrap ${
                     activeFileId === file.id
-                      ? "bg-white text-[#241C0C] border-t-2 border-t-[#C9A227]"
-                      : "text-[#7A6C4C] hover:bg-[#C9A227]/10"
+                      ? "bg-[#FAF8F3] text-[#08090B] font-semibold border-t-2 border-t-[#08090B]"
+                      : "text-[#08090B]/60 hover:bg-[#08090B]/5"
                   }`}
                 >
                   <FileCode size={14} />
@@ -1153,28 +1153,28 @@ function CodeWorkspace() {
             })}
 
             {allFilesSorted.length === 0 && (
-              <span className="px-4 text-xs text-[#8C7D5A]">
+              <span className="px-4 text-xs text-[#08090B]/50">
                 No files open
               </span>
             )}
           </div>
 
           {/* EDITOR TOOLBAR */}
-          <div className="h-10 shrink-0 flex items-center justify-between px-4 border-b border-[#C9A227]/25 bg-white">
-            <div className="flex items-center gap-2 text-xs text-[#6B5F45] min-w-0">
+          <div className="h-10 shrink-0 flex items-center justify-between px-4 border-b border-[#08090B]/15 bg-[#FAF8F3]">
+            <div className="flex items-center gap-2 text-xs text-[#08090B]/70 min-w-0">
               <span>Workspace</span>
 
               {activeFilePath && (
                 <>
                   <span>/</span>
-                  <span className="text-[#241C0C] truncate">
+                  <span className="text-[#08090B] truncate">
                     {activeFilePath}
                   </span>
                 </>
               )}
             </div>
 
-            <span className="text-xs text-[#6B5F45]">
+            <span className="text-xs text-[#08090B]/70">
               {activeFile?.language?.toUpperCase() || "NO FILE"}
             </span>
           </div>
@@ -1186,9 +1186,9 @@ function CodeWorkspace() {
                 key={activeFileId}
                 height="100%"
                 language={activeFile.language}
-                theme="codepilot-gold"
-                beforeMount={defineGoldTheme}
-                loading={<Loader2 size={28} className="animate-spin text-[#B8860B]" />}
+                theme="codepilot-lime"
+                beforeMount={defineLimeTheme}
+                loading={<Loader2 size={28} className="animate-spin text-[#08090B]" />}
                 value={activeFile.content}
                 onChange={updateFileContent}
                 onMount={handleEditorMount}
@@ -1217,8 +1217,8 @@ function CodeWorkspace() {
                 }}
               />
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-[#7A6C4C]">
-                <Code2 size={42} className="cw-bob mb-3 text-[#B8860B]" />
+              <div className="h-full flex flex-col items-center justify-center text-[#08090B]/60">
+                <Code2 size={42} className="cw-bob mb-3 text-[#08090B]" />
                 <p className="text-sm">No file selected</p>
                 <p className="text-xs mt-1">
                   Create a file or select one from the Explorer.
@@ -1229,15 +1229,15 @@ function CodeWorkspace() {
 
           {/* TERMINAL */}
           {terminalOpen && (
-            <section className="cw-slide-up h-52 shrink-0 border-t border-[#C9A227]/25 bg-[#FFFAEC] flex flex-col">
-              <div className="h-10 shrink-0 flex items-center justify-between px-4 border-b border-[#C9A227]/25">
+            <section className="cw-slide-up h-52 shrink-0 border-t border-[#08090B]/15 bg-[#F2EFE7] flex flex-col">
+              <div className="h-10 shrink-0 flex items-center justify-between px-4 border-b border-[#08090B]/15">
                 <div className="flex items-center gap-5">
                   <button
                     onClick={() => setActiveTab("terminal")}
                     className={`text-xs flex items-center gap-2 h-10 ${
                       activeTab === "terminal"
-                        ? "text-[#A87B0A] border-b-2 border-[#C9A227]"
-                        : "text-[#7A6C4C]"
+                        ? "text-[#08090B] font-bold border-b-2 border-[#08090B]"
+                        : "text-[#08090B]/60"
                     }`}
                   >
                     <Terminal size={14} />
@@ -1248,8 +1248,8 @@ function CodeWorkspace() {
                     onClick={() => setActiveTab("output")}
                     className={`text-xs h-10 ${
                       activeTab === "output"
-                        ? "text-[#A87B0A] border-b-2 border-[#C9A227]"
-                        : "text-[#7A6C4C]"
+                        ? "text-[#08090B] font-bold border-b-2 border-[#08090B]"
+                        : "text-[#08090B]/60"
                     }`}
                   >
                     OUTPUT
@@ -1259,8 +1259,8 @@ function CodeWorkspace() {
                     onClick={() => setActiveTab("problems")}
                     className={`text-xs h-10 ${
                       activeTab === "problems"
-                        ? "text-[#A87B0A] border-b-2 border-[#C9A227]"
-                        : "text-[#7A6C4C]"
+                        ? "text-[#08090B] font-bold border-b-2 border-[#08090B]"
+                        : "text-[#08090B]/60"
                     }`}
                   >
                     PROBLEMS
@@ -1270,14 +1270,14 @@ function CodeWorkspace() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setOutput("")}
-                    className="text-[#7A6C4C] hover:text-[#8A6508] text-xs"
+                    className="text-[#08090B]/60 hover:text-[#08090B] text-xs"
                   >
                     Clear
                   </button>
 
                   <button
                     onClick={() => setTerminalOpen(false)}
-                    className="text-[#7A6C4C] hover:text-[#8A6508]"
+                    className="text-[#08090B]/60 hover:text-[#08090B]"
                     title="Close panel"
                   >
                     <PanelBottomClose size={16} />
@@ -1287,8 +1287,8 @@ function CodeWorkspace() {
 
               {isRunning && <div className="cw-progress" />}
 
-              <div className="flex-1 overflow-auto bg-white p-4">
-                <pre key={activeTab} className="cw-slide-up text-xs text-[#4A3F28] whitespace-pre-wrap font-mono">
+              <div className="flex-1 overflow-auto bg-[#FAF8F3] p-4">
+                <pre key={activeTab} className="cw-slide-up text-xs text-[#08090B]/85 whitespace-pre-wrap font-mono">
                   {activeTab === "problems"
                     ? "No problems to display."
                     : output}
@@ -1300,7 +1300,7 @@ function CodeWorkspace() {
           {!terminalOpen && (
             <button
               onClick={() => setTerminalOpen(true)}
-              className="h-8 shrink-0 bg-[#FFFAEC] border-t border-[#C9A227]/25 text-xs text-[#6B5F45] hover:text-[#8A6508]"
+              className="h-8 shrink-0 bg-[#F2EFE7] border-t border-[#08090B]/15 text-xs text-[#08090B]/70 hover:text-[#08090B]"
             >
               Show Terminal
             </button>
@@ -1309,10 +1309,10 @@ function CodeWorkspace() {
       </div>
 
       {/* STATUS BAR */}
-      <footer className="cw-gold h-6 shrink-0 flex items-center justify-between px-4 text-[10px] font-semibold text-[#2A1E05]">
+      <footer className="cw-ink h-6 shrink-0 flex items-center justify-between px-4 text-[10px] font-semibold text-[#FAF8F3]">
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1">
-            <Code2 size={11} />
+            <Code2 size={11} className="text-[#CDF22B]" />
             {isRunning ? "Running" : "Ready"}
           </span>
 
@@ -1331,16 +1331,20 @@ function CodeWorkspace() {
   );
 }
 
-// White + gold animations.
+// Ivory + black + lime animations (same tokens as AuthTheme.css).
 function ThemeStyles() {
   return (
     <style>{`
-      .cw-gold { background-image: linear-gradient(110deg,#D4AF37,#F9E79F 30%,#D4AF37 55%,#C59B27 75%,#D4AF37); background-size: 250% auto; animation: cw-pan 5s linear infinite; }
-      .cw-gold-text { background: linear-gradient(90deg,#8A6508,#C9A227,#E8C65A,#A87B0A,#8A6508); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cw-pan 5s linear infinite; }
-      .cw-topline { height: 3px; flex-shrink: 0; background: linear-gradient(90deg,#B8860B,#F9E79F,#C9A227,#F9E79F,#B8860B); background-size: 200% auto; animation: cw-pan 3s linear infinite; }
+      .cw-root { --accent: #CDF22B; --ivory: #FAF8F3; --ink: #08090B; }
+
+      .cw-lime { background-color: #CDF22B; background-image: linear-gradient(110deg, transparent, rgba(250,248,243,.55) 30%, transparent 55%, rgba(250,248,243,.25) 75%, transparent); background-size: 250% auto; box-shadow: inset 0 0 0 1px rgba(8,9,11,.35); animation: cw-pan 4s linear infinite; }
+      .cw-ink { background-color: #08090B; }
+      .cw-ink-text { background: linear-gradient(90deg,#08090B,#08090B,rgba(8,9,11,.5),#08090B,#08090B); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cw-pan 5s linear infinite; }
+      .cw-topline { height: 3px; flex-shrink: 0; background: linear-gradient(90deg,#08090B,#CDF22B,#08090B,#CDF22B,#08090B); background-size: 200% auto; animation: cw-pan 3s linear infinite; }
       .cw-shine { position: relative; overflow: hidden; }
-      .cw-shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 35%; pointer-events: none; background: linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent); transform: translateX(-150%) skewX(-20deg); animation: cw-sweep 4s ease-in-out infinite; }
-      .cw-float { animation: cw-pan 5s linear infinite, cw-float 4s ease-in-out infinite; }
+      .cw-shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; pointer-events: none; background: linear-gradient(90deg,transparent,rgba(250,248,243,.75),transparent); transform: skewX(-20deg); }
+      .cw-shine:hover:not(:disabled)::after { left: 130%; transition: left .8s; }
+      .cw-float { animation: cw-float 4s ease-in-out infinite; }
       .cw-bob { animation: cw-float 3s ease-in-out infinite; }
       .cw-twinkle { animation: cw-twinkle 2.4s ease-in-out infinite; }
       .cw-slide-left { animation: cw-left .4s ease backwards; }
@@ -1348,11 +1352,12 @@ function ThemeStyles() {
       .cw-row { animation: cw-left .35s ease backwards; transition: transform .2s, background-color .2s; }
       .cw-row:hover { transform: translateX(4px); }
       .cw-tab { transition: background-color .2s, color .2s; }
-      .cw-progress { height: 3px; flex-shrink: 0; overflow: hidden; background: #FBF0CF; }
-      .cw-progress::after { content: ""; display: block; width: 40%; height: 100%; background: linear-gradient(90deg,transparent,#C9A227,#F3D675,transparent); animation: cw-load 1.1s ease-in-out infinite; }
+      .cw-input { transition: border-color .25s, box-shadow .25s; }
+      .cw-input:focus { border-color: #08090B; box-shadow: 0 0 0 4px rgba(205,242,43,.6); }
+      .cw-progress { height: 3px; flex-shrink: 0; overflow: hidden; background: rgba(8,9,11,.1); }
+      .cw-progress::after { content: ""; display: block; width: 40%; height: 100%; background: linear-gradient(90deg,transparent,#08090B,#CDF22B,transparent); animation: cw-load 1.1s ease-in-out infinite; }
 
       @keyframes cw-pan { to { background-position: 200% center; } }
-      @keyframes cw-sweep { 0%,55% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(450%) skewX(-20deg); } }
       @keyframes cw-float { 50% { translate: 0 -4px; } }
       @keyframes cw-twinkle { 50% { transform: scale(1.35) rotate(20deg); opacity: .55; } }
       @keyframes cw-left { from { opacity: 0; transform: translateX(-16px); } }
@@ -1391,20 +1396,20 @@ function NewItemInput({
         placeholder={
           type === "folder" ? "Folder name" : "example.py"
         }
-        className="w-full bg-white border border-[#C9A227] rounded-md px-2 py-2 text-xs outline-none"
+        className="cw-input w-full bg-[#FAF8F3] border border-[#08090B]/20 rounded-md px-2 py-2 text-xs outline-none"
       />
 
       <div className="flex gap-3 mt-2">
         <button
           onClick={onCreate}
-          className="cw-gold text-xs font-semibold text-[#2A1E05] px-2 py-1 rounded hover:brightness-105"
+          className="cw-lime text-xs font-bold text-[#08090B] px-2 py-1 rounded hover:brightness-95"
         >
           Create {type === "folder" ? "folder" : "file"}
         </button>
 
         <button
           onClick={onCancel}
-          className="text-xs text-[#6B5F45] hover:text-[#8A6508]"
+          className="text-xs text-[#08090B]/70 hover:text-[#08090B]"
         >
           Cancel
         </button>

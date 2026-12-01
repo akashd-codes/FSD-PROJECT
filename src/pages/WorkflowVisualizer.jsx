@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import BackToDashboard from "../components/BackToDashboard.jsx";
 import { apiRequest } from "../utils/api.js";
-import "../styles/gold-theme.css";
+import "../styles/ivory-theme.css";
 import "../styles/workflow-print.css";
 
 const levels = ["Beginner", "Intermediate", "Advanced"];
@@ -81,7 +81,7 @@ export default function WorkflowVisualizer() {
   }
 
   return (
-    <div className="gt-page min-h-screen text-[#241C0C]">
+    <div className="gt-page gt-app-theme min-h-screen text-[#241C0C]">
       <main className="mx-auto max-w-[1300px] p-5 md:p-8">
         <div className="mb-8">
           <div className="mb-4"><BackToDashboard /></div>

@@ -10,7 +10,7 @@ import {
 
 import AuthBrand from "../components/auth/AuthBrand";
 import { apiRequest } from "../utils/api";
-import "../styles/gold-theme.css";
+import "../styles/ivory-theme.css";
 
 export default function ResetOtp() {
   const location = useLocation();
@@ -154,7 +154,7 @@ export default function ResetOtp() {
   }
 
   return (
-    <div className="gt-page min-h-screen text-[#241C0C] flex flex-col">
+    <div className="gt-page gt-app-theme min-h-screen text-[#241C0C] flex flex-col">
       <div className="gt-brand">
         <AuthBrand />
       </div>

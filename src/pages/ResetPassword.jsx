@@ -11,7 +11,7 @@ import {
 
 import AuthBrand from "../components/auth/AuthBrand";
 import { apiRequest } from "../utils/api";
-import "../styles/gold-theme.css";
+import "../styles/ivory-theme.css";
 
 export default function ResetPassword() {
   const location = useLocation();
@@ -91,7 +91,7 @@ export default function ResetPassword() {
   }
 
   return (
-    <div className="gt-page min-h-screen text-[#241C0C]">
+    <div className="gt-page gt-app-theme min-h-screen text-[#241C0C]">
       <div className="gt-brand">
         <AuthBrand />
       </div>

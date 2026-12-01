@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 
 import AuthBrand from "../components/auth/AuthBrand";
+import "../styles/ivory-theme.css";
 
 const API_URL = "/api/auth";
 
@@ -204,30 +204,30 @@ export default function OtpVerification() {
   // Success screen
   if (success) {
     return (
-      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#08090B] px-5 py-12">
-        <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#245BFF]/10 blur-[110px]" />
+      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAF8F3] px-5 py-12">
+        <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#08090B]/40 blur-[110px]" />
 
         <div className="relative z-10 w-full max-w-md">
           <div className="mb-8">
-            <AuthBrand />
+            <AuthBrand theme="gold" />
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#101216] p-8 text-center shadow-2xl sm:p-10">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#B6FF39]/20 bg-[#B6FF39]/10">
-              <CheckCircle2 size={34} className="text-[#B6FF39]" />
+          <div className="rounded-2xl border border-[#08090B]/25 bg-[#FAF8F3] p-8 text-center shadow-[0_24px_70px_rgba(8,9,11,0.12)] sm:p-10">
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#08090B] bg-[#08090B]">
+              <CheckCircle2 size={34} className="text-[#CDF22B]" />
             </div>
 
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-[#08090B]">
               Email verified!
             </h2>
 
-            <p className="mt-3 text-sm leading-6 text-gray-400">
+            <p className="mt-3 text-sm leading-6 text-[#08090B]/70">
               Great job{name ? `, ${name}` : ""}! Your email has been
               successfully verified.
             </p>
 
-            <div className="mt-6 rounded-lg border border-[#B6FF39]/20 bg-[#B6FF39]/5 p-4">
-              <p className="text-sm text-[#B6FF39]">
+            <div className="mt-6 rounded-lg border border-[#08090B]/25 bg-[#FAF8F3] p-4">
+              <p className="text-sm text-[#08090B]">
                 <ShieldCheck size={16} className="mr-2 inline" />
                 Verification successful
               </p>
@@ -236,7 +236,7 @@ export default function OtpVerification() {
             <button
               type="button"
               onClick={() => navigate("/login", { replace: true })}
-              className="group mt-7 flex w-full items-center justify-center gap-2 rounded-lg bg-[#245BFF] py-3.5 text-sm font-semibold text-white transition hover:bg-blue-600"
+              className="group gt-gold bg-[#CDF22B] ring-1 ring-inset ring-[#08090B]/35 mt-7 flex w-full items-center justify-center gap-2 rounded-lg py-3.5 text-sm font-semibold text-[#08090B] transition"
             >
               Continue to login
               <ArrowRight
@@ -245,7 +245,7 @@ export default function OtpVerification() {
               />
             </button>
 
-            <p className="mt-5 text-xs text-gray-600">
+            <p className="mt-5 text-xs text-[#08090B]/70">
               CodePilot · Your intelligent coding companion
             </p>
           </div>
@@ -255,41 +255,41 @@ export default function OtpVerification() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#08090B] px-5 py-12">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAF8F3] px-5 py-12">
       {/* Background effects */}
-      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#245BFF]/10 blur-[110px]" />
+      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#08090B]/40 blur-[110px]" />
 
-      <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#B6FF39]/[0.05] blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#08090B]/10 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-md">
         {/* Brand */}
         <div className="mb-8">
-          <AuthBrand />
+          <AuthBrand theme="gold" />
         </div>
 
         {/* OTP Card */}
-        <div className="rounded-2xl border border-white/10 bg-[#101216] p-7 shadow-2xl sm:p-9">
+        <div className="rounded-2xl border border-[#08090B]/25 bg-[#FAF8F3] p-7 shadow-[0_24px_70px_rgba(8,9,11,0.12)] sm:p-9">
           {/* Icon */}
-          <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-[#245BFF]/20 bg-[#245BFF]/10">
-            <Mail size={22} className="text-[#245BFF]" />
+          <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-[#08090B] bg-[#08090B]">
+            <Mail size={22} className="text-[#CDF22B]" />
           </div>
 
           {/* Heading */}
-          <h2 className="text-2xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl font-bold tracking-tight text-[#08090B]">
             Verify your email
           </h2>
 
-          <p className="mt-3 text-sm leading-6 text-gray-400">
+          <p className="mt-3 text-sm leading-6 text-[#08090B]/70">
             We've sent a six-digit verification code to:
           </p>
 
-          <p className="mt-2 break-all text-sm font-semibold text-white">
+          <p className="mt-2 break-all text-sm font-semibold text-[#08090B]">
             {email || "No email address received"}
           </p>
 
           {/* OTP Form */}
           <form onSubmit={handleVerify} className="mt-8">
-            <label className="mb-3 block text-sm font-medium text-gray-300">
+            <label className="mb-3 block text-sm font-medium text-[#08090B]">
               Enter verification code
             </label>
 
@@ -312,20 +312,20 @@ export default function OtpVerification() {
                   onKeyDown={(e) => handleKeyDown(e, index)}
                   onPaste={index === 0 ? handlePaste : undefined}
                   aria-label={`OTP digit ${index + 1}`}
-                  className="h-12 min-w-0 flex-1 rounded-lg border border-white/10 bg-[#08090B] text-center text-xl font-bold text-white outline-none transition focus:border-[#245BFF] focus:ring-2 focus:ring-[#245BFF]/20 sm:h-14"
+                  className="h-12 min-w-0 flex-1 rounded-lg border border-[#08090B]/30 bg-[#FAF8F3] text-center text-xl font-bold text-[#08090B] outline-none transition focus:border-[#08090B] focus:ring-2 focus:ring-[#08090B]/20 sm:h-14"
                 />
               ))}
             </div>
 
             {/* Timer */}
             <div className="mt-5 flex items-center justify-between">
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-[#08090B]/70">
                 {timeLeft > 0 ? "Code expires in" : "Code expired"}
               </span>
 
               <span
                 className={`text-sm font-semibold ${
-                  timeLeft > 0 ? "text-[#B6FF39]" : "text-red-400"
+                  timeLeft > 0 ? "text-[#08090B]" : "font-semibold text-[#08090B]"
                 }`}
               >
                 {formattedTime}
@@ -336,7 +336,7 @@ export default function OtpVerification() {
             {error && (
               <div
                 role="alert"
-                className="mt-5 rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-xs leading-5 text-red-300"
+                className="mt-5 rounded-lg border border-[#08090B] bg-[#08090B]/[0.06] p-3 text-xs leading-5 font-semibold text-[#08090B]"
               >
                 {error}
               </div>
@@ -344,7 +344,7 @@ export default function OtpVerification() {
 
             {/* Resend Message */}
             {resendMessage && (
-              <div className="mt-5 rounded-lg border border-[#B6FF39]/20 bg-[#B6FF39]/5 p-3 text-xs text-[#B6FF39]">
+              <div className="mt-5 rounded-lg border border-[#08090B]/25 bg-[#FAF8F3] p-3 text-xs text-[#08090B]">
                 {resendMessage}
               </div>
             )}
@@ -353,7 +353,7 @@ export default function OtpVerification() {
             <button
               type="submit"
               disabled={loading || !email}
-              className="group mt-7 flex w-full items-center justify-center gap-2 rounded-lg bg-[#245BFF] py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/10 transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+              className="group gt-gold bg-[#CDF22B] ring-1 ring-inset ring-[#08090B]/35 mt-7 flex w-full items-center justify-center gap-2 rounded-lg py-3.5 text-sm font-semibold text-[#08090B] shadow-lg shadow-[#08090B]/15 transition disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 "Verifying..."
@@ -371,7 +371,7 @@ export default function OtpVerification() {
 
           {/* Resend OTP */}
           <div className="mt-7 text-center">
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-[#08090B]/70">
               Didn't receive the code?
             </p>
 
@@ -379,7 +379,7 @@ export default function OtpVerification() {
               type="button"
               onClick={handleResend}
               disabled={resendLoading || !email}
-              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#B6FF39] transition hover:text-white disabled:cursor-not-allowed disabled:text-gray-600"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#08090B] transition hover:text-[#08090B] disabled:cursor-not-allowed disabled:text-[#08090B]/70"
             >
               <RefreshCw
                 size={15}
@@ -390,11 +390,11 @@ export default function OtpVerification() {
           </div>
 
           {/* Security Notice */}
-          <div className="mt-7 rounded-lg border border-white/10 bg-white/[0.03] p-3">
+          <div className="mt-7 rounded-lg border border-[#08090B]/20 bg-[#FAF8F3] p-3">
             <div className="flex items-start gap-2">
-              <Lock size={15} className="mt-0.5 shrink-0 text-gray-500" />
+              <Lock size={15} className="mt-0.5 shrink-0 text-[#08090B]" />
 
-              <p className="text-xs leading-5 text-gray-500">
+              <p className="text-xs leading-5 text-[#08090B]/70">
                 Your verification code is securely processed by CodePilot.
                 Never share your OTP with anyone.
               </p>
@@ -406,19 +406,19 @@ export default function OtpVerification() {
         <div className="mt-7 flex flex-col items-center gap-4">
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-[#08090B]/70 transition hover:text-[#08090B]"
           >
             <ArrowLeft size={15} />
             Back to registration
           </Link>
 
-          <div className="flex items-center gap-2 text-xs text-gray-600">
-            <ShieldCheck size={14} className="text-[#B6FF39]" />
+          <div className="flex items-center gap-2 text-xs text-[#08090B]/70">
+            <ShieldCheck size={14} className="text-[#08090B]" />
             Your account security matters.
           </div>
 
-          <div className="flex items-center gap-1.5 text-[10px] text-gray-700">
-            <Sparkles size={12} />
+          <div className="flex items-center gap-1.5 text-[10px] text-[#08090B]/70">
+            <Sparkles size={12} className="text-[#08090B]" />
             Built for developers, powered by intelligence.
           </div>
         </div>
@@ -426,4 +426,3 @@ export default function OtpVerification() {
     </main>
   );
 }
-  

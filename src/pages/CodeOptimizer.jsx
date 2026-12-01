@@ -14,7 +14,7 @@ import {
   Trash2,
   TrendingUp,
 } from "lucide-react";
-import "../styles/gold-theme.css";
+import "../styles/ivory-theme.css";
 
 const languages = ["JavaScript", "Python", "Java", "C", "C++", "TypeScript"];
 const levels = ["Basic", "Balanced", "Advanced"];
@@ -158,7 +158,7 @@ export default function CodeOptimizer() {
   };
 
   return (
-    <div className="gt-page min-h-screen text-[#241C0C]">
+    <div className="gt-page gt-app-theme min-h-screen text-[#241C0C]">
       <header className="flex items-center justify-between border-b border-[#C9A227]/25 px-5 py-4 md:px-8">
         <div className="flex items-center gap-3">
           <Link

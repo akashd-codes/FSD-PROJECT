@@ -160,7 +160,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="shrink-0 rounded-md p-1 text-gray-500 transition-colors hover:bg-white/5 hover:text-white"
+                className="shrink-0 rounded-md p-1 text-[#08090B]/70 transition-colors hover:bg-[#08090B]/5 hover:text-[#08090B]"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -191,7 +191,7 @@ export default function Login() {
           <Divider>NEW TO CODEPILOT?</Divider>
         </div>
 
-        <p className="mt-6 text-center text-sm text-gray-400">
+        <p className="mt-6 text-center text-sm text-[#08090B]/70">
           Don't have an account?{" "}
           <Link
             to="/register"
@@ -204,7 +204,7 @@ export default function Login() {
         <div className="mt-10 text-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-sm text-gray-500 transition-colors hover:text-white"
+            className="inline-flex items-center gap-1.5 text-sm text-[#08090B]/70 transition-colors hover:text-[#08090B]"
           >
             <ArrowLeft size={15} />
             Back to home

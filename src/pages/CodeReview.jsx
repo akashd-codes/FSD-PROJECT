@@ -16,7 +16,7 @@ import {
   FileCode2,
   Check,
 } from "lucide-react";
-import "../styles/gold-theme.css";
+import "../styles/ivory-theme.css";
 
 const languages = [
   "JavaScript",
@@ -280,7 +280,7 @@ function CodeReview() {
   // ==========================================
 
   return (
-    <div className="gt-page min-h-screen text-[#241C0C]">
+    <div className="gt-page gt-app-theme min-h-screen text-[#241C0C]">
 
       {/* Header */}
 

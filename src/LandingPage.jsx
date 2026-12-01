@@ -19,16 +19,27 @@ import {
 } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
+/*  THEME                                                                     */
+/*  1. Soft Ivory           #FAF8F3  (main color)                           */
+/*  2. Midnight Black       #08090B  (surfaces and text)                    */
+/*  3. Warm Neon Lime Green #CDF22B  (small accents and main buttons)       */
+/* -------------------------------------------------------------------------- */
+
+const IVORY = "#FAF8F3";
+const BLACK = "#08090B";
+const LIME = "#CDF22B";
+
+/* -------------------------------------------------------------------------- */
 /*  DATA                                                                      */
 /* -------------------------------------------------------------------------- */
 
 const features = [
-  { icon: Code2, title: "AI Code Generation", description: "Turn plain English instructions into clean, structured code in seconds.", color: "blue" },
-  { icon: Bug, title: "Intelligent Debugging", description: "Find bugs, understand errors and get intelligent fixes instantly.", color: "lime" },
-  { icon: Brain, title: "Code Explanation", description: "Understand complex programming logic with simple explanations.", color: "blue" },
-  { icon: Zap, title: "Code Optimization", description: "Improve performance, readability and overall code quality.", color: "lime" },
-  { icon: FlaskConical, title: "Test Generation", description: "Generate meaningful test cases, including edge cases.", color: "blue" },
-  { icon: ShieldCheck, title: "Code Review", description: "Discover potential vulnerabilities and improve coding standards.", color: "lime" },
+  { icon: Code2, title: "AI Code Generation", description: "Turn plain English instructions into clean, structured code in seconds." },
+  { icon: Bug, title: "Intelligent Debugging", description: "Find bugs, understand errors and get intelligent fixes instantly." },
+  { icon: Brain, title: "Code Explanation", description: "Understand complex programming logic with simple explanations." },
+  { icon: Zap, title: "Code Optimization", description: "Improve performance, readability and overall code quality." },
+  { icon: FlaskConical, title: "Test Generation", description: "Generate meaningful test cases, including edge cases." },
+  { icon: ShieldCheck, title: "Code Review", description: "Discover potential vulnerabilities and improve coding standards." },
 ];
 
 const steps = [
@@ -49,18 +60,18 @@ const stats = [
 ];
 
 const codeSegments = [
-  { t: "def ", c: "text-[#A87B0A]" },
-  { t: "greet", c: "text-[#8A6508]" },
-  { t: "(name):\n", c: "text-[#4A3F28]" },
-  { t: "    message = ", c: "text-[#4A3F28]" },
-  { t: '"Hello, "', c: "text-[#2F7D5B]" },
-  { t: " + name\n", c: "text-[#4A3F28]" },
-  { t: "    return ", c: "text-[#A87B0A]" },
-  { t: "message\n\n", c: "text-[#4A3F28]" },
-  { t: "print", c: "text-[#8A6508]" },
-  { t: "(greet(", c: "text-[#4A3F28]" },
-  { t: '"Developer"', c: "text-[#2F7D5B]" },
-  { t: "))", c: "text-[#4A3F28]" },
+  { t: "def ", c: "text-[#CDF22B]" },
+  { t: "greet", c: "font-semibold text-[#FAF8F3]" },
+  { t: "(name):\n", c: "text-[#FAF8F3]" },
+  { t: "    message = ", c: "text-[#FAF8F3]" },
+  { t: '"Hello, "', c: "text-[#FAF8F3]/70" },
+  { t: " + name\n", c: "text-[#FAF8F3]" },
+  { t: "    return ", c: "text-[#CDF22B]" },
+  { t: "message\n\n", c: "text-[#FAF8F3]" },
+  { t: "print", c: "font-semibold text-[#FAF8F3]" },
+  { t: "(greet(", c: "text-[#FAF8F3]" },
+  { t: '"Developer"', c: "text-[#FAF8F3]/70" },
+  { t: "))", c: "text-[#FAF8F3]" },
 ];
 const codeTotal = codeSegments.reduce((a, s) => a + s.t.length, 0);
 
@@ -74,7 +85,7 @@ const particles = Array.from({ length: 28 }, (_, i) => ({
   size: 2 + ((i * 7) % 3),
   delay: (i % 9) * 0.7,
   duration: 6 + ((i * 5) % 8),
-  lime: i % 4 === 0,
+  accent: i % 4 === 0,
 }));
 
 /* -------------------------------------------------------------------------- */
@@ -85,7 +96,7 @@ function GlobalStyles() {
   return (
     <style>{`
       html { scroll-behavior: smooth; }
-      ::selection { background: #F3D675; color: #241C0C; }
+      ::selection { background: #CDF22B; color: #08090B; }
 
       @keyframes aurora-1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(80px,60px) scale(1.2); } }
       @keyframes aurora-2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-90px,40px) scale(1.15); } }
@@ -113,19 +124,24 @@ function GlobalStyles() {
       .anim-ping-soft { animation: ping-soft 2s ease-out infinite; }
       .anim-twinkle { animation: twinkle var(--d, 8s) ease-in-out var(--delay, 0s) infinite; }
 
+      /* black grid for ivory areas, ivory grid for black areas */
+      .bg-grid, .bg-grid-dark { background-size: 56px 56px; animation: grid-drift 6s linear infinite; }
       .bg-grid {
         background-image:
-          linear-gradient(to right, rgba(184,134,11,.10) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(184,134,11,.10) 1px, transparent 1px);
-        background-size: 56px 56px;
-        animation: grid-drift 6s linear infinite;
+          linear-gradient(to right, rgba(8,9,11,.09) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(8,9,11,.09) 1px, transparent 1px);
+      }
+      .bg-grid-dark {
+        background-image:
+          linear-gradient(to right, rgba(250,248,243,.10) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(250,248,243,.10) 1px, transparent 1px);
       }
       .grid-mask { mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%); }
 
       .btn-shine { position: relative; overflow: hidden; }
       .btn-shine::after {
         content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
+        background: linear-gradient(90deg, transparent, rgba(250,248,243,.75), transparent);
         transform: skewX(-20deg);
       }
       .btn-shine:hover::after { animation: shine .9s ease; }
@@ -135,12 +151,21 @@ function GlobalStyles() {
         opacity: .035; mix-blend-mode: multiply;
       }
 
-      .gold-text { background-image: linear-gradient(90deg, #8A6508, #C9A227, #E8C65A, #A87B0A, #8A6508); }
-      .gold-btn { background: linear-gradient(110deg, #D4AF37, #F9E79F 30%, #D4AF37 55%, #C59B27 75%, #D4AF37); background-size: 250% auto; animation: gradient-pan 4s linear infinite; }
+      /* gradient text: on ivory / on black */
+      .brand-text { background-image: linear-gradient(90deg, #08090B, #08090B, rgba(8,9,11,.55), #08090B, #08090B); }
+      .brand-text-dark { background-image: linear-gradient(90deg, #FAF8F3, #FAF8F3, #CDF22B, #FAF8F3, #FAF8F3); }
+
+      .brand-btn {
+        background-color: #CDF22B;
+        box-shadow: inset 0 0 0 1px rgba(8,9,11,.35);
+        background-image: linear-gradient(110deg, transparent, rgba(250,248,243,.5) 30%, transparent 55%, rgba(250,248,243,.2) 75%, transparent);
+        background-size: 250% auto;
+        animation: gradient-pan 4s linear infinite;
+      }
 
       @keyframes rise { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(30px,-220px) rotate(220deg); opacity: 0; } }
       @keyframes sweep { 0%,70% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(450%) skewX(-20deg); } }
-      @keyframes glow-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(212,175,55,.45); } 50% { box-shadow: 0 0 0 12px rgba(212,175,55,0); } }
+      @keyframes glow-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(205,242,43,.45); } 50% { box-shadow: 0 0 0 12px rgba(205,242,43,0); } }
       @keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
       @keyframes travel { 0% { left: 0%; opacity: 0; } 10%,90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 
@@ -150,7 +175,7 @@ function GlobalStyles() {
       .marquee-wrap:hover .anim-marquee-rev { animation-play-state: paused; }
       .anim-travel { animation: travel 3.5s ease-in-out infinite; }
       .card-sweep::after { content: ""; position: absolute; top: 0; left: 0; width: 30%; height: 100%; pointer-events: none;
-        background: linear-gradient(90deg, transparent, rgba(244,214,117,.28), transparent);
+        background: linear-gradient(90deg, transparent, rgba(205,242,43,.14), transparent);
         transform: translateX(-150%) skewX(-20deg); animation: sweep 6s ease-in-out var(--delay, 0s) infinite; }
 
       @media (prefers-reduced-motion: reduce) {
@@ -170,12 +195,12 @@ function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed left-0 top-0 z-[60] h-[3px] w-full origin-left bg-gradient-to-r from-[#C9A227] via-[#E3C35A] to-[#D4A017]"
+      className="fixed left-0 top-0 z-[60] h-[4px] w-full origin-left border-b border-[#08090B] bg-[#CDF22B]"
     />
   );
 }
 
-/* Soft gold ring that trails the mouse (desktop only) */
+/* Soft ring that trails the mouse (desktop only) */
 function CursorGlow() {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
@@ -190,7 +215,7 @@ function CursorGlow() {
     <motion.div
       aria-hidden="true"
       style={{ x: sx, y: sy }}
-      className="pointer-events-none fixed left-0 top-0 z-[70] hidden h-9 w-9 rounded-full border border-[#C9A227]/70 bg-[#F3D675]/15 md:block"
+      className="pointer-events-none fixed left-0 top-0 z-[70] hidden h-9 w-9 rounded-full border border-[#08090B]/60 bg-[#CDF22B]/30 md:block"
     />
   );
 }
@@ -211,14 +236,14 @@ function Magnetic({ children }) {
   );
 }
 
-/* Gold sparkles floating upward */
+/* Sparkles floating upward (mostly black, a few lime) */
 function GoldDust({ count = 18 }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {Array.from({ length: count }, (_, i) => (
         <span
           key={i}
-          className="anim-rise absolute text-[#D4AF37]"
+          className={`anim-rise absolute ${i % 3 === 0 ? "text-[#CDF22B]" : "text-[#08090B]/70"}`}
           style={{
             left: `${(i * 41 + 5) % 100}%`,
             top: `${35 + ((i * 29) % 65)}%`,
@@ -234,19 +259,23 @@ function GoldDust({ count = 18 }) {
   );
 }
 
-/* Concentric rings with orbiting gold dots */
+/* Concentric rings with orbiting dots */
 function OrbitRings() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2">
       {[520, 760, 1000].map((size, i) => (
         <motion.div
           key={size}
-          className="absolute rounded-full border border-[#C9A227]/20"
+          className="absolute rounded-full border border-[#08090B]/15"
           style={{ width: size, height: size, left: -size / 2, top: -size / 2 }}
           animate={{ rotate: i % 2 ? -360 : 360 }}
           transition={{ duration: 28 + i * 12, repeat: Infinity, ease: "linear" }}
         >
-          <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-gradient-to-br from-[#F9E79F] to-[#B8860B] shadow-[0_0_16px_#D4AF37]" />
+          <span
+            className={`absolute -top-1.5 left-1/2 h-3 w-3 rounded-full ${
+              i === 1 ? "bg-[#CDF22B] shadow-[0_0_16px_#CDF22B]" : "bg-[#08090B] shadow-[0_0_16px_#08090B]"
+            }`}
+          />
         </motion.div>
       ))}
     </div>
@@ -288,7 +317,7 @@ function RotatingWord() {
           transition={{ duration: 0.5 }}
           className="inline-block"
         >
-          <span className="anim-gradient gold-text bg-clip-text pb-2 text-transparent">{rotatingWords[i]}</span>
+          <span className="anim-gradient brand-text bg-clip-text pb-2 text-transparent">{rotatingWords[i]}</span>
         </motion.span>
       </AnimatePresence>
     </span>
@@ -315,12 +344,12 @@ function BackToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0 }}
           whileHover={{ y: -4 }}
-          className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-xl shadow-[#8A6508]/25"
+          className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-[#FAF8F3]/20 bg-[#08090B] shadow-xl shadow-[#FAF8F3]/30"
         >
           <svg viewBox="0 0 56 56" className="absolute inset-0 -rotate-90">
-            <motion.circle cx="28" cy="28" r="25" fill="none" stroke="#C9A227" strokeWidth="3" style={{ pathLength: scrollYProgress }} />
+            <motion.circle cx="28" cy="28" r="25" fill="none" stroke={LIME} strokeWidth="3" style={{ pathLength: scrollYProgress }} />
           </svg>
-          <ArrowUp size={20} className="text-[#8A6508]" />
+          <ArrowUp size={20} className="text-[#FAF8F3]" />
         </motion.button>
       )}
     </AnimatePresence>
@@ -332,14 +361,14 @@ function Logo() {
     <a href="#" className="group flex items-center gap-2.5">
       <motion.div
         whileHover={{ scale: 1.1, rotate: 8 }}
-        className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#F3D675] to-[#B8860B] shadow-lg shadow-amber-500/30"
+        className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#08090B] shadow-lg shadow-[#08090B]/20"
       >
-        <span className="anim-ping-soft absolute inset-0 rounded-xl bg-[#C9A227]/50" />
-        <Terminal size={20} className="relative text-[#2A1E05]" />
+        <span className="anim-ping-soft absolute inset-0 rounded-xl bg-[#08090B]/50" />
+        <Terminal size={20} className="relative text-[#FAF8F3]" />
       </motion.div>
-      <span className="text-xl font-extrabold tracking-tight text-[#241C0C]">
+      <span className="text-xl font-extrabold tracking-tight text-[#08090B]">
         code
-        <span className="anim-gradient gold-text bg-clip-text text-transparent">
+        <span className="anim-gradient bg-gradient-to-r from-[#08090B] via-[#08090B]/55 to-[#08090B] bg-clip-text text-transparent">
           pilot
         </span>
       </span>
@@ -347,11 +376,18 @@ function Logo() {
   );
 }
 
-function SectionLabel({ children, center }) {
+/* onWhite = true when the label sits on a white section */
+function SectionLabel({ children, center, onWhite }) {
   return (
     <div className={`mb-5 flex ${center ? "justify-center" : ""}`}>
-      <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A227]/25 bg-[#C9A227]/10 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.2em] text-[#8A6508]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#D4A017] shadow-[0_0_10px_#D4A017]" />
+      <span
+        className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold tracking-[0.2em] ${
+          onWhite
+            ? "border-[#FAF8F3]/20 bg-[#FAF8F3]/[0.06] text-[#FAF8F3]"
+            : "border-[#08090B]/25 bg-[#08090B]/10 text-[#08090B]"
+        }`}
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[#CDF22B] shadow-[0_0_10px_#CDF22B]" />
         {children}
       </span>
     </div>
@@ -401,7 +437,7 @@ function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
       className={`fixed top-0 z-50 w-full border-b backdrop-blur-2xl transition-all duration-300 ${
-        scrolled ? "border-[#C9A227]/25 bg-[#FFFDF8]/85 shadow-lg shadow-[#8A6508]/10" : "border-transparent bg-[#FFFDF8]/30"
+        scrolled ? "border-[#08090B]/20 bg-[#FAF8F3]/90 shadow-lg shadow-[#FAF8F3]/30" : "border-transparent bg-[#FAF8F3]/30"
       }`}
     >
       <div className={`mx-auto flex max-w-7xl items-center justify-between px-6 transition-all duration-300 ${scrolled ? "py-3" : "py-4"}`}>
@@ -409,20 +445,20 @@ function Navbar() {
 
         <div className="hidden items-center gap-10 md:flex">
           {links.map(([name, href]) => (
-            <a key={name} href={href} className="group relative text-sm font-medium text-[#6B5F45] transition hover:text-[#8A6508]">
+            <a key={name} href={href} className="group relative text-sm font-medium text-[#08090B]/80 transition hover:text-[#08090B]">
               {name}
-              <span className="absolute -bottom-1.5 left-0 h-[2px] w-0 rounded-full bg-gradient-to-r from-[#C9A227] to-[#D4A017] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1.5 left-0 h-[2px] w-0 rounded-full bg-[#CDF22B] transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </div>
 
         <div className="hidden items-center gap-5 md:flex">
-          <a href="/login" className="text-sm font-medium text-[#4A3F28] transition hover:text-[#8A6508]">Sign in</a>
+          <a href="/login" className="text-sm font-medium text-[#08090B]/90 transition hover:text-[#08090B]">Sign in</a>
           <motion.a
             href="/register"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            className="btn-shine flex items-center gap-2 rounded-xl gold-btn px-5 py-2.5 text-sm font-semibold text-[#2A1E05] shadow-lg shadow-amber-500/25 transition hover:shadow-amber-500/50"
+            className="btn-shine flex items-center gap-2 rounded-xl brand-btn px-5 py-2.5 text-sm font-bold text-[#08090B] shadow-lg shadow-[#CDF22B]/25 transition hover:shadow-[#CDF22B]/50"
           >
             Get Started <ArrowRight size={15} />
           </motion.a>
@@ -430,7 +466,7 @@ function Navbar() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="rounded-lg p-2 text-[#241C0C] transition hover:bg-[#C9A227]/10 md:hidden"
+          className="rounded-lg p-2 text-[#08090B] transition hover:bg-[#08090B]/10 md:hidden"
           aria-label="Toggle menu"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -443,7 +479,7 @@ function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-[#C9A227]/25 bg-[#FFFFFF] md:hidden"
+            className="overflow-hidden border-t border-[#08090B]/20 bg-[#FAF8F3] md:hidden"
           >
             <div className="space-y-1 p-5">
               {links.map(([name, href], i) => (
@@ -454,7 +490,7 @@ function Navbar() {
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.06 }}
-                  className="block rounded-lg px-4 py-3 text-[#4A3F28] transition hover:bg-[#C9A227]/10 hover:text-[#8A6508]"
+                  className="block rounded-lg px-4 py-3 text-[#08090B]/90 transition hover:bg-[#08090B]/10 hover:text-[#08090B]"
                 >
                   {name}
                 </motion.a>
@@ -462,7 +498,7 @@ function Navbar() {
               <a
                 href="/register"
                 onClick={() => setOpen(false)}
-                className="mt-3 block rounded-xl gold-btn p-3.5 text-center font-semibold text-[#2A1E05]"
+                className="mt-3 block rounded-xl brand-btn p-3.5 text-center font-bold text-[#08090B]"
               >
                 Get Started
               </a>
@@ -487,13 +523,13 @@ function FloatChip({ className, delay = 0, icon: Icon, label, sub, accent }) {
       className={`absolute hidden xl:block ${className}`}
     >
       <div className="anim-float" style={{ animationDelay: `${delay}s` }}>
-        <div className="flex items-center gap-3 rounded-2xl border border-[#C9A227]/25 bg-[#FFFFFF]/80 px-4 py-3 shadow-2xl shadow-[#8A6508]/15 backdrop-blur-xl">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#08090B]/40 bg-[#08090B]/95 px-4 py-3 shadow-2xl shadow-[#08090B]/20 backdrop-blur-xl">
           <div className="rounded-lg p-2" style={{ backgroundColor: `${accent}1f`, color: accent }}>
             <Icon size={16} />
           </div>
           <div className="text-left">
-            <p className="text-xs font-semibold text-[#241C0C]">{label}</p>
-            <p className="text-[10px] text-[#7A6C4C]">{sub}</p>
+            <p className="text-xs font-semibold text-[#FAF8F3]">{label}</p>
+            <p className="text-[10px] text-[#FAF8F3]/70">{sub}</p>
           </div>
         </div>
       </div>
@@ -504,7 +540,7 @@ function FloatChip({ className, delay = 0, icon: Icon, label, sub, accent }) {
 function Hero() {
   const mx = useMotionValue(-500);
   const my = useMotionValue(-500);
-  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(212,175,55,0.28), transparent 70%)`;
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(8,9,11,0.14), transparent 70%)`;
 
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 600], [0, 120]);
@@ -522,9 +558,9 @@ function Hero() {
       <div className="bg-grid grid-mask pointer-events-none absolute inset-0" />
 
       {/* Aurora blobs */}
-      <div className="anim-aurora-1 pointer-events-none absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-[#C9A227]/20 blur-[140px]" />
-      <div className="anim-aurora-2 pointer-events-none absolute -right-40 top-40 h-[460px] w-[460px] rounded-full bg-[#D4A017]/[0.09] blur-[130px]" />
-      <div className="anim-aurora-3 pointer-events-none absolute left-1/2 top-1/3 h-72 w-72 rounded-full bg-amber-500/15 blur-[110px]" />
+      <div className="anim-aurora-1 pointer-events-none absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-[#08090B]/10 blur-[140px]" />
+      <div className="anim-aurora-2 pointer-events-none absolute -right-40 top-40 h-[460px] w-[460px] rounded-full bg-[#CDF22B]/[0.14] blur-[130px]" />
+      <div className="anim-aurora-3 pointer-events-none absolute left-1/2 top-1/3 h-72 w-72 rounded-full bg-[#08090B]/[0.08] blur-[110px]" />
 
       {/* Cursor spotlight */}
       <motion.div className="pointer-events-none absolute inset-0" style={{ background: spotlight }} />
@@ -540,8 +576,8 @@ function Hero() {
               top: `${p.top}%`,
               width: p.size,
               height: p.size,
-              backgroundColor: p.lime ? "#D4A017" : "#E3C35A",
-              boxShadow: `0 0 10px ${p.lime ? "#D4A017" : "#E3C35A"}`,
+              backgroundColor: p.accent ? LIME : BLACK,
+              boxShadow: `0 0 10px ${p.accent ? LIME : BLACK}`,
               "--d": `${p.duration}s`,
               "--delay": `${p.delay}s`,
             }}
@@ -553,9 +589,9 @@ function Hero() {
       <GoldDust count={22} />
 
       {/* Floating chips */}
-      <FloatChip className="left-[4%] top-[17%]" delay={0} icon={Bug} label="Bug fixed" sub="main.py · line 42" accent="#D4A017" />
-      <FloatChip className="right-[4%] top-[17%]" delay={1.2} icon={Gauge} label="3x faster" sub="Optimized by AI" accent="#E3C35A" />
-      <FloatChip className="left-[12%] top-[72%]" delay={2.2} icon={Check} label="12 tests passed" sub="Edge cases covered" accent="#D4A017" />
+      <FloatChip className="left-[4%] top-[17%]" delay={0} icon={Bug} label="Bug fixed" sub="main.py · line 42" accent={IVORY} />
+      <FloatChip className="right-[4%] top-[17%]" delay={1.2} icon={Gauge} label="3x faster" sub="Optimized by AI" accent={LIME} />
+      <FloatChip className="left-[12%] top-[72%]" delay={2.2} icon={Check} label="12 tests passed" sub="Edge cases covered" accent={IVORY} />
 
       <motion.div style={{ y: heroY, opacity: heroOpacity }}>
       <motion.div
@@ -567,13 +603,13 @@ function Hero() {
         <motion.div
           variants={fadeUp}
           transition={{ duration: 0.6 }}
-          className="relative mb-8 inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#C9A227]/30 bg-[#C9A227]/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#8A6508] backdrop-blur-sm"
+          className="relative mb-8 inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#08090B]/25 bg-[#08090B]/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#08090B] backdrop-blur-sm"
         >
-          <Sparkles size={14} className="animate-pulse" />
+          <Sparkles size={14} className="animate-pulse text-[#08090B]" />
           INTRODUCING YOUR AI CODING COMPANION
         </motion.div>
 
-        <h1 className="text-5xl font-extrabold leading-[1.1] tracking-tight text-[#241C0C] sm:text-7xl lg:text-[5.75rem]">
+        <h1 className="text-5xl font-extrabold leading-[1.1] tracking-tight text-[#08090B] sm:text-7xl lg:text-[5.75rem]">
           <FlipWords text="Think less about bugs." delay={0.3} />
           <RotatingWord />
         </h1>
@@ -581,7 +617,7 @@ function Hero() {
         <motion.p
           variants={fadeUp}
           transition={{ duration: 0.7 }}
-          className="mx-auto mt-8 max-w-2xl text-base leading-8 text-[#6B5F45] md:text-lg"
+          className="mx-auto mt-8 max-w-2xl text-base leading-8 text-[#08090B]/80 md:text-lg"
         >
           Generate, debug, understand and optimize code. Everything you need to
           build better software, powered by artificial intelligence.
@@ -593,7 +629,7 @@ function Hero() {
             href="/register"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
-            className="btn-shine group flex items-center justify-center gap-2 rounded-xl gold-btn px-8 py-4 font-semibold text-[#2A1E05] shadow-xl shadow-amber-500/30 transition hover:shadow-amber-500/60"
+            className="btn-shine group flex items-center justify-center gap-2 rounded-xl brand-btn px-8 py-4 font-bold text-[#08090B] shadow-xl shadow-[#CDF22B]/30 transition hover:shadow-[#CDF22B]/60"
           >
             Start building
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -605,9 +641,9 @@ function Hero() {
             href="#workspace"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            className="flex items-center justify-center gap-2 rounded-xl border border-[#C9A227]/25 bg-white/70 px-8 py-4 font-semibold text-[#241C0C] backdrop-blur-sm transition hover:border-[#C9A227]/50 hover:bg-[#FFF6D8]"
+            className="flex items-center justify-center gap-2 rounded-xl border border-[#08090B]/40 bg-[#08090B]/10 px-8 py-4 font-semibold text-[#08090B] backdrop-blur-sm transition hover:border-[#08090B] hover:bg-[#08090B] hover:text-[#FAF8F3]"
           >
-            <Play size={17} className="text-[#A87B0A]" /> Explore workspace
+            <Play size={17} className="text-[#08090B]" /> Explore workspace
           </motion.a>
           </Magnetic>
         </motion.div>
@@ -615,11 +651,11 @@ function Hero() {
         <motion.div
           variants={fadeUp}
           transition={{ duration: 0.7 }}
-          className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[#7A6C4C]"
+          className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[#08090B]/75"
         >
           {["Multi-language coding", "AI-powered debugging", "Intelligent assistance"].map((item) => (
             <span key={item} className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-[#A87B0A]" />
+              <CheckCircle2 size={16} className="text-[#08090B]" />
               {item}
             </span>
           ))}
@@ -691,49 +727,51 @@ function EditorPreview() {
         className="relative mx-auto max-w-6xl"
       >
         {/* glow behind window */}
-        <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-r from-[#C9A227]/30 via-[#E3C35A]/10 to-[#D4A017]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-r from-[#08090B]/25 via-[#08090B]/10 to-[#CDF22B]/20 blur-3xl" />
 
-        <div className="anim-float relative overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-[#FFFFFF] shadow-2xl shadow-[#C9A227]/20">
+        <div className="anim-float relative overflow-hidden rounded-2xl border border-[#08090B]/40 bg-[#08090B] shadow-2xl shadow-[#08090B]/25">
           {/* top shimmer line */}
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E3C35A] to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#CDF22B] to-transparent" />
 
-          <div className="flex items-center justify-between border-b border-[#C9A227]/25 bg-[#FBF6E9] px-5 py-3.5">
+          <div className="flex items-center justify-between border-b border-[#FAF8F3]/15 bg-[#FAF8F3]/[0.06] px-5 py-3.5">
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-red-500/90" />
-              <span className="h-3 w-3 rounded-full bg-yellow-500/90" />
-              <span className="h-3 w-3 rounded-full bg-green-500/90" />
+              <span className="h-3 w-3 rounded-full bg-[#CDF22B]" />
+              <span className="h-3 w-3 rounded-full bg-[#FAF8F3]/40" />
+              <span className="h-3 w-3 rounded-full bg-[#FAF8F3]" />
             </div>
-            <span className="text-xs font-medium tracking-wide text-[#6B5F45]">CodePilot IDE</span>
-            <div className="flex items-center gap-2 text-[#6B5F45]">
-              <Sparkles size={14} className="text-[#C9A227]" />
+            <span className="text-xs font-medium tracking-wide text-[#FAF8F3]/80">CodePilot IDE</span>
+            <div className="flex items-center gap-2 text-[#FAF8F3]/80">
+              <Sparkles size={14} className="text-[#CDF22B]" />
               <span className="text-xs">AI Workspace</span>
             </div>
           </div>
 
           <div className="grid min-h-[440px] md:grid-cols-[55px_180px_1fr_280px]">
-            <aside className="hidden flex-col items-center gap-8 border-r border-[#C9A227]/25 py-7 text-[#7A6C4C] md:flex">
-              <Code2 size={20} className="text-[#C9A227]" />
-              <Bug size={20} className="transition hover:text-[#8A6508]" />
+            <aside className="hidden flex-col items-center gap-8 border-r border-[#FAF8F3]/15 bg-[#FAF8F3] py-7 text-[#08090B]/60 md:flex">
+              <Code2 size={20} className="text-[#08090B]" />
+              <Bug size={20} className="transition hover:text-[#08090B]" />
               <span className="text-lg opacity-60">⌕</span>
               <span className="text-lg opacity-60">⚙</span>
             </aside>
 
-            <aside className="hidden border-r border-[#C9A227]/25 p-4 md:block">
-              <p className="mb-5 text-[10px] font-bold tracking-[0.15em] text-[#7A6C4C]">EXPLORER</p>
-              <p className="mb-3 text-xs text-[#4A3F28]">⌄ MY PROJECT</p>
-              <div className="rounded-md bg-[#C9A227]/15 px-2.5 py-2 text-xs font-medium text-[#8A6508]">● main.py</div>
-              <p className="mt-1 px-2.5 py-2 text-xs text-[#6B5F45]">○ utils.py</p>
-              <p className="px-2.5 py-2 text-xs text-[#6B5F45]">○ README.md</p>
+            <aside className="hidden border-r border-[#FAF8F3]/15 p-4 md:block">
+              <p className="mb-5 text-[10px] font-bold tracking-[0.15em] text-[#FAF8F3]/70">EXPLORER</p>
+              <p className="mb-3 text-xs text-[#FAF8F3]">⌄ MY PROJECT</p>
+              <div className="rounded-md bg-[#FAF8F3]/10 px-2.5 py-2 text-xs font-medium text-[#FAF8F3]">
+                <span className="text-[#CDF22B]">●</span> main.py
+              </div>
+              <p className="mt-1 px-2.5 py-2 text-xs text-[#FAF8F3]/75">○ utils.py</p>
+              <p className="px-2.5 py-2 text-xs text-[#FAF8F3]/75">○ README.md</p>
             </aside>
 
             <div className="min-w-0">
-              <div className="flex items-center gap-3 border-b border-[#C9A227]/25 px-5 py-3">
-                <span className="text-xs font-medium text-[#8A6508]">main.py</span>
-                <span className="ml-auto text-[10px] text-[#7A6C4C]">Python</span>
+              <div className="flex items-center gap-3 border-b border-[#FAF8F3]/15 px-5 py-3">
+                <span className="text-xs font-medium text-[#FAF8F3]">main.py</span>
+                <span className="ml-auto text-[10px] text-[#FAF8F3]/70">Python</span>
               </div>
 
               <div className="flex overflow-x-auto p-6 font-mono text-[13px] leading-8">
-                <div className="mr-6 select-none text-right text-[#8C7D5A]">
+                <div className="mr-6 select-none text-right text-[#FAF8F3]/45">
                   {Array.from({ length: 5 }, (_, i) => (
                     <div key={i} className={i + 1 <= lineCount ? "opacity-100" : "opacity-0"}>
                       {String(i + 1).padStart(2, "0")}
@@ -742,22 +780,22 @@ function EditorPreview() {
                 </div>
                 <pre className="m-0 whitespace-pre font-mono">
                   {typed}
-                  {phase === "typing" && <span className="anim-blink ml-px inline-block h-4 w-[2px] translate-y-0.5 bg-[#D4A017]" />}
+                  {phase === "typing" && <span className="anim-blink ml-px inline-block h-4 w-[2px] translate-y-0.5 bg-[#CDF22B]" />}
                 </pre>
               </div>
 
-              <div className="min-h-[96px] border-t border-[#C9A227]/25 p-5">
-                <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold tracking-wider text-[#7A6C4C]">
+              <div className="min-h-[96px] border-t border-[#FAF8F3]/15 p-5">
+                <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold tracking-wider text-[#FAF8F3]/70">
                   <Terminal size={13} /> TERMINAL
                 </div>
                 <AnimatePresence>
                   {phase !== "typing" && (
-                    <motion.p initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} className="font-mono text-xs text-[#6B5F45]">
+                    <motion.p initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} className="font-mono text-xs text-[#FAF8F3]/75">
                       $ python main.py
                     </motion.p>
                   )}
                   {(phase === "output" || phase === "ai") && (
-                    <motion.p initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} className="mt-2 font-mono text-xs text-[#A87B0A]">
+                    <motion.p initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} className="mt-2 font-mono text-xs font-semibold text-[#FAF8F3]">
                       Hello, Developer
                     </motion.p>
                   )}
@@ -765,16 +803,16 @@ function EditorPreview() {
               </div>
             </div>
 
-            <aside className="border-t border-[#C9A227]/25 bg-[#FBF6E9] p-5 md:border-l md:border-t-0">
+            <aside className="border-t border-[#FAF8F3]/15 bg-[#FAF8F3]/[0.05] p-5 md:border-l md:border-t-0">
               <div className="mb-5 flex items-center gap-2.5">
-                <div className="rounded-lg bg-gradient-to-br from-[#C9A227] to-[#B8860B] p-1.5 shadow-md shadow-amber-500/30">
-                  <Sparkles size={14} className="text-[#2A1E05]" />
+                <div className="rounded-lg bg-[#FAF8F3] p-1.5 shadow-md shadow-[#FAF8F3]/30">
+                  <Sparkles size={14} className="text-[#08090B]" />
                 </div>
-                <span className="text-xs font-semibold text-[#241C0C]">CodePilot AI</span>
-                <span className="ml-auto flex items-center gap-1.5 rounded-full bg-[#D4A017]/15 px-2.5 py-1 text-[9px] font-bold tracking-wide text-[#A87B0A]">
+                <span className="text-xs font-semibold text-[#FAF8F3]">CodePilot AI</span>
+                <span className="ml-auto flex items-center gap-1.5 rounded-full bg-[#FAF8F3]/10 px-2.5 py-1 text-[9px] font-bold tracking-wide text-[#FAF8F3]">
                   <span className="relative flex h-1.5 w-1.5">
-                    <span className="anim-ping-soft absolute inline-flex h-full w-full rounded-full bg-[#D4A017]" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#D4A017]" />
+                    <span className="anim-ping-soft absolute inline-flex h-full w-full rounded-full bg-[#CDF22B]" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#CDF22B]" />
                   </span>
                   ONLINE
                 </span>
@@ -787,24 +825,24 @@ function EditorPreview() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4"
+                    className="rounded-xl border border-[#FAF8F3]/15 bg-[#08090B] p-4"
                   >
                     <div className="flex items-center gap-1.5">
                       {[0, 1, 2].map((d) => (
                         <motion.span
                           key={d}
-                          className="h-1.5 w-1.5 rounded-full bg-[#E3C35A]"
+                          className="h-1.5 w-1.5 rounded-full bg-[#FAF8F3]"
                           animate={{ opacity: [0.25, 1, 0.25], y: [0, -3, 0] }}
                           transition={{ duration: 1, repeat: Infinity, delay: d * 0.18 }}
                         />
                       ))}
-                      <span className="ml-2 text-xs text-[#7A6C4C]">Analyzing your code…</span>
+                      <span className="ml-2 text-xs text-[#FAF8F3]/70">Analyzing your code…</span>
                     </div>
                   </motion.div>
                 ) : (
                   <motion.div key="reply" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-                    <div className="rounded-xl border border-[#C9A227]/25 bg-[#FFFDF8] p-4">
-                      <p className="text-xs leading-6 text-[#4A3F28]">
+                    <div className="rounded-xl border border-[#FAF8F3]/15 bg-[#08090B] p-4">
+                      <p className="text-xs leading-6 text-[#FAF8F3]">
                         Your code looks good! The greet function returns the correct message.
                       </p>
                     </div>
@@ -812,10 +850,10 @@ function EditorPreview() {
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.5 }}
-                      className="mt-4 rounded-xl border border-[#C9A227]/30 bg-[#C9A227]/10 p-4"
+                      className="mt-4 rounded-xl border border-[#CDF22B]/50 bg-[#CDF22B]/10 p-4"
                     >
-                      <p className="mb-2 text-[10px] font-bold tracking-wider text-[#8A6508]">AI SUGGESTION</p>
-                      <p className="text-xs leading-5 text-[#4A3F28]">
+                      <p className="mb-2 text-[10px] font-bold tracking-wider text-[#FAF8F3]">AI SUGGESTION</p>
+                      <p className="text-xs leading-5 text-[#FAF8F3]">
                         Consider adding type hints to improve code readability.
                       </p>
                     </motion.div>
@@ -827,7 +865,7 @@ function EditorPreview() {
         </div>
       </motion.div>
 
-      <p className="mt-8 text-center text-xs tracking-wide text-[#8C7D5A]">A preview of the CodePilot development workspace</p>
+      <p className="mt-8 text-center text-xs tracking-wide text-[#08090B]/70">A preview of the CodePilot development workspace</p>
     </section>
   );
 }
@@ -839,7 +877,7 @@ function EditorPreview() {
 function Stats() {
   return (
     <section className="px-6 pb-24">
-      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-y-10 rounded-3xl border border-[#C9A227]/25 bg-gradient-to-b from-white to-[#FDF6E3] px-6 py-12 md:grid-cols-4">
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-y-10 rounded-3xl border border-[#08090B]/40 bg-[#08090B] px-6 py-12 shadow-2xl shadow-[#08090B]/20 md:grid-cols-4">
         {stats.map((s, i) => (
           <motion.div
             key={s.label}
@@ -849,10 +887,10 @@ function Stats() {
             transition={{ delay: i * 0.1 }}
             className="text-center"
           >
-            <p className="anim-gradient gold-text bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
+            <p className="anim-gradient brand-text-dark bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
               <Counter to={s.value} suffix={s.suffix} />
             </p>
-            <p className="mt-2 text-xs tracking-wide text-[#7A6C4C]">{s.label}</p>
+            <p className="mt-2 text-xs tracking-wide text-[#FAF8F3]/75">{s.label}</p>
           </motion.div>
         ))}
       </div>
@@ -866,15 +904,14 @@ function Stats() {
 
 function FeatureCard({ feature, index }) {
   const Icon = feature.icon;
-  const accent = feature.color === "lime" ? "#B8860B" : "#C9A227";
 
   const x = useMotionValue(-300);
   const y = useMotionValue(-300);
   const rotX = useSpring(0, { stiffness: 200, damping: 20 });
   const rotY = useSpring(0, { stiffness: 200, damping: 20 });
 
-  const glow = useMotionTemplate`radial-gradient(320px circle at ${x}px ${y}px, ${accent}22, transparent 70%)`;
-  const border = useMotionTemplate`radial-gradient(220px circle at ${x}px ${y}px, ${accent}, transparent 70%)`;
+  const glow = useMotionTemplate`radial-gradient(320px circle at ${x}px ${y}px, ${LIME}1a, transparent 70%)`;
+  const border = useMotionTemplate`radial-gradient(220px circle at ${x}px ${y}px, ${LIME}, transparent 70%)`;
 
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -905,7 +942,7 @@ function FeatureCard({ feature, index }) {
         onMouseMove={onMove}
         onMouseLeave={onLeave}
         style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d", "--delay": `${index * 0.7}s` }}
-        className="card-sweep shadow-lg shadow-[#8A6508]/10 group relative h-full overflow-hidden rounded-2xl border border-[#C9A227]/25 bg-[#FFFFFF] p-8"
+        className="card-sweep shadow-lg shadow-[#FAF8F3]/10 group relative h-full overflow-hidden rounded-2xl border border-[#FAF8F3]/20 bg-[#08090B] p-8"
       >
         {/* mouse glow */}
         <motion.div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: glow }} />
@@ -921,10 +958,7 @@ function FeatureCard({ feature, index }) {
         />
 
         <div className="relative" style={{ transform: "translateZ(30px)" }}>
-          <div
-            className="mb-6 inline-flex rounded-xl p-3.5 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
-            style={{ backgroundColor: `${accent}18`, color: accent, boxShadow: `0 0 0 1px ${accent}22` }}
-          >
+          <div className="mb-6 inline-flex rounded-xl bg-[#FAF8F3] p-3.5 text-[#08090B] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
             <motion.span
               className="block"
               animate={{ y: [0, -4, 0], rotate: [0, 6, -6, 0] }}
@@ -934,12 +968,12 @@ function FeatureCard({ feature, index }) {
             </motion.span>
           </div>
 
-          <h3 className="mb-3 text-lg font-semibold text-[#241C0C]">{feature.title}</h3>
-          <p className="text-sm leading-7 text-[#6B5F45]">{feature.description}</p>
+          <h3 className="mb-3 text-lg font-semibold text-[#FAF8F3]">{feature.title}</h3>
+          <p className="text-sm leading-7 text-[#FAF8F3]/80">{feature.description}</p>
 
-          <div className="mt-7 flex items-center gap-1.5 text-xs font-semibold text-[#7A6C4C] transition-colors group-hover:text-[#8A6508]">
+          <div className="mt-7 flex items-center gap-1.5 text-xs font-semibold text-[#FAF8F3]">
             EXPLORE FEATURE
-            <ChevronRight size={14} className="transition-transform group-hover:translate-x-1.5" />
+            <ChevronRight size={14} className="text-[#CDF22B] transition-transform group-hover:translate-x-1.5" />
           </div>
         </div>
       </motion.div>
@@ -949,8 +983,8 @@ function FeatureCard({ feature, index }) {
 
 function Features() {
   return (
-    <section id="features" className="relative overflow-hidden border-y border-[#C9A227]/25 bg-[#FBF6EA] px-6 py-28">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#C9A227]/60 to-transparent" />
+    <section id="features" className="relative overflow-hidden bg-[#08090B] px-6 py-28">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#CDF22B]/60 to-transparent" />
       <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -959,15 +993,15 @@ function Features() {
           transition={{ duration: 0.6 }}
           className="mb-16 max-w-2xl"
         >
-          <SectionLabel>POWERFUL CAPABILITIES</SectionLabel>
-          <h2 className="text-3xl font-bold leading-tight text-[#241C0C] sm:text-5xl">
+          <SectionLabel onWhite>POWERFUL CAPABILITIES</SectionLabel>
+          <h2 className="text-3xl font-bold leading-tight text-[#FAF8F3] sm:text-5xl">
             One workspace.
             <br />
-            <span className="anim-gradient bg-gradient-to-r from-[#3A2E14] via-[#C9A227] to-[#3A2E14] bg-clip-text text-transparent">
+            <span className="anim-gradient bg-gradient-to-r from-[#FAF8F3] via-[#CDF22B] to-[#FAF8F3] bg-clip-text text-transparent">
               Infinite possibilities.
             </span>
           </h2>
-          <p className="mt-5 max-w-lg leading-7 text-[#6B5F45]">
+          <p className="mt-5 max-w-lg leading-7 text-[#FAF8F3]/80">
             Everything a developer needs, enhanced with intelligent AI tools.
           </p>
         </motion.div>
@@ -997,8 +1031,8 @@ function HowItWorks() {
           className="mb-20 text-center"
         >
           <SectionLabel center>SIMPLE WORKFLOW</SectionLabel>
-          <h2 className="text-3xl font-bold text-[#241C0C] sm:text-5xl">From idea to execution.</h2>
-          <p className="mt-5 text-[#6B5F45]">Your development workflow, made intelligent.</p>
+          <h2 className="text-3xl font-bold text-[#08090B] sm:text-5xl">From idea to execution.</h2>
+          <p className="mt-5 text-[#08090B]/80">Your development workflow, made intelligent.</p>
         </motion.div>
 
         <div className="relative">
@@ -1008,38 +1042,34 @@ function HowItWorks() {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.6, ease: "easeInOut" }}
-            className="absolute left-[6%] right-[6%] top-6 hidden h-px origin-left bg-gradient-to-r from-[#C9A227] via-[#E3C35A] to-[#D4A017] lg:block"
+            className="absolute left-[6%] right-[6%] top-6 hidden h-px origin-left bg-[#08090B]/50 lg:block"
           />
 
           <div className="absolute left-[6%] right-[6%] top-6 z-[1] hidden lg:block">
-            <span className="anim-travel absolute -top-1.5 h-3 w-3 rounded-full bg-[#F3D675] shadow-[0_0_18px_6px_rgba(212,175,55,.6)]" />
+            <span className="anim-travel absolute -top-1.5 h-3 w-3 rounded-full border border-[#08090B] bg-[#CDF22B] shadow-[0_0_18px_6px_rgba(205,242,43,.6)]" />
           </div>
 
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => {
-              const lime = index % 2 !== 0;
-              const c = lime ? "#D4A017" : "#C9A227";
-              return (
-                <motion.div
-                  key={step.number}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15, duration: 0.6 }}
-                  whileHover={{ y: -6 }}
-                  className="group relative"
+            {steps.map((step, index) => (
+              <motion.div
+                key={step.number}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.15, duration: 0.6 }}
+                whileHover={{ y: -6 }}
+                className="group relative"
+              >
+                <div
+                  className="anim-glow relative z-10 mb-8 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#CDF22B] bg-[#08090B] text-sm font-extrabold text-[#FAF8F3] transition-all duration-300 group-hover:scale-110"
+                  style={{ animationDelay: `${index * 0.5}s` }}
                 >
-                  <div
-                    className="anim-glow relative z-10 mb-8 flex h-12 w-12 items-center justify-center rounded-full border bg-[#FFFDF8] text-sm font-extrabold transition-all duration-300 group-hover:scale-110"
-                    style={{ borderColor: c, color: "#8A6508", animationDelay: `${index * 0.5}s` }}
-                  >
-                    {step.number}
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#241C0C]">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-[#6B5F45]">{step.description}</p>
-                </motion.div>
-              );
-            })}
+                  {step.number}
+                </div>
+                <h3 className="text-lg font-semibold text-[#08090B]">{step.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-[#08090B]/75">{step.description}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>
@@ -1051,20 +1081,29 @@ function HowItWorks() {
 /*  TECHNOLOGY (marquee)                                                      */
 /* -------------------------------------------------------------------------- */
 
+function TechPill({ tech }) {
+  return (
+    <span className="flex cursor-default items-center gap-3 rounded-2xl border border-[#FAF8F3]/20 bg-[#08090B] px-8 py-4 text-sm font-medium text-[#FAF8F3] transition hover:border-[#FAF8F3] hover:bg-[#FAF8F3] hover:text-[#08090B] hover:shadow-lg hover:shadow-[#FAF8F3]/20">
+      <span className="h-2 w-2 rounded-full bg-[#CDF22B]" />
+      {tech}
+    </span>
+  );
+}
+
 function Technology() {
   const loop = [...technologies, ...technologies, ...technologies, ...technologies];
   return (
-    <section id="technology" className="relative overflow-hidden border-y border-[#C9A227]/25 bg-[#FBF6EA] py-24">
+    <section id="technology" className="relative overflow-hidden bg-[#08090B] py-24">
       <div className="mx-auto max-w-6xl px-6 text-center">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <div className="mb-6 flex justify-center">
-            <div className="relative rounded-2xl bg-[#D4A017]/10 p-3.5">
-              <span className="anim-spin-slow absolute inset-0 rounded-2xl border border-dashed border-[#D4A017]/40" />
-              <Cpu size={26} className="relative text-[#A87B0A]" />
+            <div className="relative rounded-2xl bg-[#FAF8F3]/[0.08] p-3.5">
+              <span className="anim-spin-slow absolute inset-0 rounded-2xl border border-dashed border-[#CDF22B]/70" />
+              <Cpu size={26} className="relative text-[#FAF8F3]" />
             </div>
           </div>
-          <SectionLabel center>BUILT WITH MODERN TECHNOLOGY</SectionLabel>
-          <h2 className="mt-2 text-3xl font-bold text-[#241C0C] sm:text-4xl">Powerful tools. One environment.</h2>
+          <SectionLabel center onWhite>BUILT WITH MODERN TECHNOLOGY</SectionLabel>
+          <h2 className="mt-2 text-3xl font-bold text-[#FAF8F3] sm:text-4xl">Powerful tools. One environment.</h2>
         </motion.div>
       </div>
 
@@ -1077,24 +1116,12 @@ function Technology() {
       >
         <div className="anim-marquee flex w-max gap-4">
           {loop.map((tech, i) => (
-            <span
-              key={i}
-              className="flex cursor-default items-center gap-3 rounded-2xl border border-[#C9A227]/25 bg-[#FBF6E9] px-8 py-4 text-sm font-medium text-[#4A3F28] transition hover:border-[#C9A227]/50 hover:text-[#8A6508] hover:shadow-lg hover:shadow-[#C9A227]/20"
-            >
-              <span className="h-2 w-2 rounded-full bg-gradient-to-br from-[#C9A227] to-[#D4A017]" />
-              {tech}
-            </span>
+            <TechPill key={i} tech={tech} />
           ))}
         </div>
         <div className="anim-marquee-rev mt-4 flex w-max gap-4">
           {[...loop].reverse().map((tech, i) => (
-            <span
-              key={i}
-              className="flex cursor-default items-center gap-3 rounded-2xl border border-[#C9A227]/25 bg-[#FBF6E9] px-8 py-4 text-sm font-medium text-[#4A3F28] transition hover:border-[#C9A227]/50 hover:text-[#8A6508] hover:shadow-lg hover:shadow-[#C9A227]/20"
-            >
-              <span className="h-2 w-2 rounded-full bg-gradient-to-br from-[#C9A227] to-[#D4A017]" />
-              {tech}
-            </span>
+            <TechPill key={i} tech={tech} />
           ))}
         </div>
       </div>
@@ -1114,37 +1141,37 @@ function CallToAction() {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
-        className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl p-px"
+        className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl p-[2px]"
       >
         {/* rotating gradient border */}
         <div
           className="anim-spin-slow absolute left-1/2 top-1/2 h-[220%] w-[220%] -translate-x-1/2 -translate-y-1/2"
-          style={{ background: "conic-gradient(from 0deg, transparent 0 55%, #C9A227 75%, #D4A017 90%, transparent 100%)", animationDuration: "6s" }}
+          style={{ background: "conic-gradient(from 0deg, transparent 0 55%, #CDF22B 75%, #CDF22B 90%, transparent 100%)", animationDuration: "6s" }}
         />
 
-        <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-gradient-to-b from-[#FFFDF6] to-[#FBF0CF] px-6 py-20 text-center sm:px-16">
-          <div className="bg-grid grid-mask pointer-events-none absolute inset-0 opacity-60" />
-          <div className="anim-aurora-1 pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#C9A227]/25 blur-[120px]" />
-          <div className="anim-aurora-2 pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-[#D4A017]/10 blur-[100px]" />
+        <div className="relative overflow-hidden rounded-[calc(1.5rem-2px)] bg-[#08090B] px-6 py-20 text-center sm:px-16">
+          <div className="bg-grid-dark grid-mask pointer-events-none absolute inset-0 opacity-60" />
+          <div className="anim-aurora-1 pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#FAF8F3]/20 blur-[120px]" />
+          <div className="anim-aurora-2 pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-[#CDF22B]/10 blur-[100px]" />
 
           <GoldDust count={14} />
 
           <div className="relative">
             <motion.div animate={{ rotate: [0, 12, -12, 0], scale: [1, 1.1, 1] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="mx-auto mb-7 w-fit">
-              <WandSparkles size={36} className="text-[#A87B0A] drop-shadow-[0_0_14px_#D4A017]" />
+              <WandSparkles size={36} className="text-[#CDF22B] drop-shadow-[0_0_14px_#CDF22B]" />
             </motion.div>
-            <h2 className="text-3xl font-extrabold text-[#241C0C] sm:text-5xl">
+            <h2 className="text-3xl font-extrabold text-[#FAF8F3] sm:text-5xl">
               Ready to build{" "}
-              <span className="anim-gradient gold-text bg-clip-text text-transparent">smarter?</span>
+              <span className="anim-gradient brand-text-dark bg-clip-text text-transparent">smarter?</span>
             </h2>
-            <p className="mx-auto mt-6 max-w-xl leading-7 text-[#6B5F45]">
+            <p className="mx-auto mt-6 max-w-xl leading-7 text-[#FAF8F3]/80">
               Your next great idea deserves a smarter development environment. Start building with CodePilot today.
             </p>
             <motion.a
               href="/register"
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.97 }}
-              className="btn-shine group mt-10 inline-flex items-center gap-2 rounded-xl gold-btn px-9 py-4 font-semibold text-[#2A1E05] shadow-xl shadow-amber-500/30 transition hover:shadow-amber-500/60"
+              className="btn-shine group mt-10 inline-flex items-center gap-2 rounded-xl brand-btn px-9 py-4 font-bold text-[#08090B] shadow-xl shadow-[#CDF22B]/30 transition hover:shadow-[#CDF22B]/60"
             >
               Get started
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
@@ -1162,21 +1189,21 @@ function CallToAction() {
 
 function Footer() {
   return (
-    <footer className="relative border-t border-[#C9A227]/25 px-6 py-12">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#C9A227]/50 to-transparent" />
+    <footer className="relative border-t border-[#08090B]/20 px-6 py-12">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#CDF22B]/60 to-transparent" />
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 sm:flex-row sm:items-center">
         <div>
           <Logo />
-          <p className="mt-3 text-sm text-[#7A6C4C]">Build smarter. Debug faster.</p>
+          <p className="mt-3 text-sm text-[#08090B]/70">Build smarter. Debug faster.</p>
         </div>
 
-        <div className="flex flex-wrap gap-8 text-sm text-[#6B5F45]">
+        <div className="flex flex-wrap gap-8 text-sm text-[#08090B]/80">
           {[["Features", "#features"], ["How it works", "#how-it-works"], ["Technology", "#technology"]].map(([n, h]) => (
-            <a key={n} href={h} className="transition hover:text-[#8A6508]">{n}</a>
+            <a key={n} href={h} className="transition hover:text-[#08090B]/60">{n}</a>
           ))}
         </div>
 
-        <p className="text-sm text-[#8C7D5A]">© {new Date().getFullYear()} CodePilot. All rights reserved.</p>
+        <p className="text-sm text-[#08090B]/65">© {new Date().getFullYear()} CodePilot. All rights reserved.</p>
       </div>
     </footer>
   );
@@ -1189,7 +1216,7 @@ function Footer() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-hidden bg-[#FFFDF8] text-[#241C0C] antialiased">
+      <div className="relative min-h-screen overflow-x-hidden bg-[#FAF8F3] text-[#08090B] antialiased">
         <GlobalStyles />
         <div className="noise pointer-events-none fixed inset-0 z-[1]" />
         <ScrollProgress />

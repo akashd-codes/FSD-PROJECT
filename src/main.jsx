@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
-import "./styles/gold-theme.css";
+import "./styles/ivory-theme.css";
 import { applyTheme, getStoredTheme } from "./utils/theme";
 
 applyTheme(getStoredTheme());

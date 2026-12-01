@@ -19,7 +19,7 @@ import {
   Terminal,
   ShieldCheck,
 } from "lucide-react";
-import "../styles/gold-theme.css";
+import "../styles/ivory-theme.css";
 
 const languages = [
   "Python",
@@ -211,7 +211,7 @@ export default function DebugAssistant() {
   }
 
   return (
-    <div className="gt-page min-h-screen text-[#241C0C]">
+    <div className="gt-page gt-app-theme min-h-screen text-[#241C0C]">
       <main className="mx-auto max-w-[1500px] p-5 md:p-8">
 
         {/* Page heading */}
